@@ -1,0 +1,432 @@
+package cn.aleestar.service.impl;
+
+import cn.aleestar.dto.CacheConst;
+import cn.aleestar.dto.Response;
+import cn.aleestar.entity.*;
+import cn.aleestar.enums.ArticleStateEnum;
+import cn.aleestar.enums.ResponseEnum;
+import cn.aleestar.intefaces.LogsRecord;
+import cn.aleestar.mapper.*;
+import cn.aleestar.service.IArticleService;
+import cn.aleestar.utils.CheckUtils;
+import cn.aleestar.utils.HtmlTagFiltrationUtils;
+import cn.aleestar.utils.RedisUtils;
+import com.alibaba.fastjson.JSONObject;
+import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.cache.annotation.CacheEvict;
+import org.springframework.cache.annotation.Cacheable;
+import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
+
+import java.util.*;
+
+@Service
+public class ArticleService implements IArticleService {
+
+    @Autowired
+    private ArticleMapper articleMapper;
+
+    @Autowired
+    private CategoryMapper categoryMapper;
+
+    @Autowired
+    private TagMapper tagMapper;
+
+    @Autowired
+    private ArticleTagMapper articleTagMapper;
+
+    @Autowired
+    private ArticleCategoryMapper articleCategoryMapper;
+
+    @Autowired
+    private LogService logService;
+
+    @Autowired
+    private CacheService cacheService;
+
+    @Autowired
+    private RedisUtils redisUtils;
+
+    /**
+     * 添加文章
+     * @param article
+     * @return
+     */
+    @Override
+    @Transactional
+    @CacheEvict(value = {CacheConst.ARTICLE_NAME, CacheConst.ARTICLE_LIST}, allEntries = true, beforeInvocation = true)
+    public Response save(Article article) {
+        //过滤MD格式文章内容 - 设置摘要
+        String summary = HtmlTagFiltrationUtils.filterHtmlTag(article.getContent());
+        StringBuffer sb = new StringBuffer(summary);
+        article.setSummary(sb.substring(0, 100));
+        Date now = new Date();
+        article.setCreateTime(now);
+        article.setEditTime(now);
+        if(article.getState() == ArticleStateEnum.PUBLISHED.getState()){
+            article.setPublishTime(now);
+        }
+        if(articleMapper.insert(article) == 1){
+            Integer articleId = articleMapper.findLastId();
+            if(setCategoryRef(articleId, article.getCategory()) && setTagRef(articleId, article.getTag())){
+                return Response.info(ResponseEnum.OK);
+            }
+        }
+        return Response.info(ResponseEnum.ERR);
+    }
+
+    /**
+     * 删除文章
+     * @param ids
+     * @return
+     */
+    @Override
+    @Transactional
+    @CacheEvict(value = {CacheConst.ARTICLE_NAME, CacheConst.ARTICLE_LIST}, allEntries = true, beforeInvocation = true)
+    public Response delete(Integer... ids) {
+        if(CheckUtils.isNullArr(ids)){
+            return Response.info(ResponseEnum.PARAMETER_ERROR);
+        }
+
+        int num = 0;
+        for(Integer id : ids){
+            //删除文章
+            articleMapper.deleteById(id);
+            //删除文章的分类和标签关联
+            deleteCategoryRelation(id);
+            deleteTagRelation(id);
+            num++;
+        }
+
+        if(num == ids.length){
+            return Response.info(ResponseEnum.OK);
+        }
+        return Response.info(ResponseEnum.ERR);
+    }
+
+    /**
+     * 更新文章
+     * @param article
+     * @return
+     */
+    @Override
+    @Transactional
+    @CacheEvict(value = {CacheConst.ARTICLE_NAME, CacheConst.ARTICLE_LIST}, allEntries = true, beforeInvocation = true)
+    public Response update(Article article) {
+        Integer articleId = article.getId();
+        Article oldArticle = articleMapper.selectById(articleId);
+
+        //过滤MD格式文章内容 - 设置摘要
+        String summary = HtmlTagFiltrationUtils.filterHtmlTag(article.getContent());
+        StringBuffer sb = new StringBuffer(summary);
+        article.setSummary(sb.substring(0, 80));
+        article.setEditTime(new Date());
+
+        //更新分类关联
+        if(!oldArticle.getCategory().equals(article.getCategory())){
+            deleteCategoryRelation(articleId);
+            setCategoryRef(articleId, article.getCategory());
+        }
+
+        //更新标签关联
+        if(oldArticle.getTag() != article.getTag()){
+            deleteTagRelation(articleId);
+            setTagRef(articleId, article.getTag());
+        }
+
+        if(articleMapper.updateById(article) == 1){
+            return Response.info(ResponseEnum.OK);
+        }
+        return Response.info(ResponseEnum.ERR);
+    }
+
+    /**
+     * 增加喜欢量
+     * @param id
+     * @return
+     */
+    @Override
+    public Response addLikes(Integer id) {
+        Log log = logService.findByUserIdAndLike();
+        if(log == null){
+            articleMapper.addLikes(id);
+            return Response.info(ResponseEnum.LIKE_OK);
+        }
+        return Response.info(ResponseEnum.LIKE_ERR);
+    }
+
+    /**
+     * 更新评论
+     * @param id
+     */
+    @Override
+    public void updateComments(Integer id) {
+        articleMapper.updateComments(id);
+    }
+
+
+    /**
+     * 查询文章详情
+     * @param id
+     * @return
+     */
+    @Override
+    @Transactional
+    public Article findArticle(Integer id) {
+        Article article = cacheService.findById(id);
+        //增加访问量
+        addViews(article.getId(), article.getTitle());
+
+        //记录查看文章日志记录
+        logService.saveOrUpdate(LogsRecord.ARTICLE, article.getTitle());
+        return article;
+    }
+
+    /**
+     * 分页查询文章列表
+     * @param pageCode
+     * @param pageSize
+     * @return
+     */
+    @Override
+    @Cacheable(value = CacheConst.ARTICLE_LIST, key = "'page_pageCode_' + #pageCode")
+    public Page<Article> page(Integer pageCode, Integer pageSize) {
+        Page<Article> page = new Page<>(pageCode, pageSize);
+        page.setRecords(articleMapper.findPageByState(ArticleStateEnum.PUBLISHED.getState(), page));
+
+        page.getRecords().forEach((article) -> {
+            findCategoryTag(article);
+        });
+        return page;
+    }
+
+    /**
+     * 查询文章总数
+     * @return
+     */
+    @Override
+    public Integer findCount() {
+        return articleMapper.findCount();
+    }
+
+    /**
+     * 根据分类id查询文章列表
+     * @param pageCode
+     * @param pageSize
+     * @param name
+     * @return
+     */
+    @Override
+    @Cacheable(value = CacheConst.ARTICLE_LIST, key = "'page_category_name=' + #name + ',pageCode='+#pageCode")
+    public Page<Article> findPageByCategory(Integer pageCode, Integer pageSize, String name) {
+        Page<Article> page = new Page<>(pageCode, pageSize);
+        page.setRecords(articleMapper.findPageByCategory(name, page));
+
+        page.getRecords().forEach((article) -> {
+            findCategoryTag(article);
+        });
+        return page;
+    }
+
+    /**
+     * 根据分类id查询文章列表
+     * @param pageCode
+     * @param pageSize
+     * @param tagId
+     * @return
+     */
+    @Override
+    @Cacheable(value = CacheConst.ARTICLE_LIST, key = "'page_tag_id=' + #tagId + ',pageCode='+#pageCode")
+    public Page<Article> findPageByTagId(Integer pageCode, Integer pageSize, Integer tagId) {
+        Page<Article> page = new Page<>(pageCode, pageSize);
+        page.setRecords(articleMapper.findPageByTagId(tagId, page));
+
+        page.getRecords().forEach((article) -> {
+            findCategoryTag(article);
+        });
+        return page;
+    }
+
+    /**
+     * 查询热门文章
+     * @return
+     */
+    @Override
+    @Cacheable(value = CacheConst.ARTICLE_LIST, key = "'hot'")
+    public List<Article> findHot() {
+        List<Article> articleList = articleMapper.findHot();
+        articleList.forEach((article) -> {
+            findCategoryTag(article);
+        });
+        return articleList;
+    }
+
+    /**
+     * 随机产生五篇文章
+     * @return
+     */
+    @Override
+    @Cacheable(value = CacheConst.ARTICLE_LIST, key = "'rand'")
+    public List<Article> findRand() {
+        List<Article> articleList = articleMapper.findAll();
+        List<Article> result = new ArrayList<>();
+
+        for(int i = 0; i < 5; i++){
+            int index = (int)Math.floor(Math.random()*articleList.size());
+            result.add(articleList.get(index));
+            articleList.remove(index);
+        }
+        result.forEach((article) -> {
+            findCategoryTag(article);
+        });
+        return result;
+    }
+
+    /**
+     * 归档
+     * @return
+     */
+    @Override
+    @Cacheable(value = CacheConst.ARTICLE_LIST, key = "'archives'")
+    public List<JSONObject> findArchives() {
+        List<JSONObject> archivesList = new ArrayList<>();
+        //查询所有年月
+        List<String> dateList = articleMapper.findDateList();
+        for(String time : dateList){
+            JSONObject o = new JSONObject();
+            o.put("time", time);
+            o.put("articleList", articleMapper.findByDate(time));
+            archivesList.add(o);
+        }
+        return archivesList;
+    }
+
+
+    /**
+     * 更新查看量
+     *
+     * 遍历日志查看是否查看过该文章 如果没有则增加查看次数
+     * @param id
+     */
+    private void addViews(Integer id, String content) {
+        Log log = logService.findByUserIdAndView(content);
+        if(log == null){
+            articleMapper.addViews(id);
+            //清除文章缓存 文章列表缓存
+            redisUtils.delete("article*");
+        }
+    }
+
+
+    /**==============================关联关系处理==============================**/
+
+
+    /**
+     * 添加文章与分类的关联
+     * @param articleId
+     * @param categoryName
+     * @return
+     */
+    @Transactional
+    protected boolean setCategoryRef(Integer articleId, String categoryName){
+        Category category = categoryMapper.findByName(categoryName);
+        ArticleCategory articleCategory = new ArticleCategory();
+        articleCategory.setArticleId(articleId)
+                       .setCategoryId(category.getId());
+        int affected = articleCategoryMapper.insert(articleCategory);
+        //分类下的文章数量 +1
+        categoryMapper.addCount(categoryName);
+        return  affected == 1;
+    }
+
+    /**
+     * 添加文章与标签的关联
+     * @param articleId
+     * @param tagsArr
+     * @return
+     */
+    @Transactional
+    protected boolean setTagRef(Integer articleId, String[] tagsArr){
+        //判断是否有标签
+        if(tagsArr == null){
+            return true;
+        }
+
+        int sum = 0;
+        for(String tagName : tagsArr){
+            Tag tag = tagMapper.findByName(tagName);
+            if(tag == null){
+                tag = new Tag();
+                tag.setName(tagName);
+                tagMapper.insert(tag);
+                tag = tagMapper.findByName(tagName);
+            }
+
+            ArticleTag articleTag = new ArticleTag();
+            articleTag.setArticleId(articleId)
+                    .setTagId(tag.getId());
+            sum += articleTagMapper.insert(articleTag);
+            //标签下的文章数量 +1
+            tagMapper.addCount(tagName);
+        }
+        return sum == tagsArr.length;
+    }
+
+    /**
+     * 删除文章和分类的关联
+     * @param articleId
+     */
+    @Transactional
+    public void deleteCategoryRelation(Integer articleId){
+        ArticleCategory articleCategory = articleCategoryMapper.findByArticleId(articleId);
+        Category category = categoryMapper.selectById(articleCategory.getCategoryId());
+
+        //删除文章-分类表的关联
+        articleCategoryMapper.deleteByArticleId(articleId);
+        //减少该分类下的文章数量
+        categoryMapper.subCount(category.getName());
+    }
+
+    /**
+     * 删除文章和标签的关联
+     * @param articleId
+     */
+    @Transactional
+    public void deleteTagRelation(Integer articleId){
+        List<ArticleTag> articleTagList = articleTagMapper.findByArticleId(articleId);
+
+        articleTagList.forEach((item) -> {
+            Tag tag = tagMapper.selectById(item.getTagId());
+            //删除文章-标签表的关联
+            articleTagMapper.deleteByArticleId(articleId);
+            //减少该标签下的文章数量
+            tagMapper.subCount(tag.getName());
+        });
+    }
+
+
+
+    /**
+     * 遍历查询文章的分类和标签信息并存入文章信息中
+     * @param article
+     */
+    public void findCategoryTag(Article article){
+        Integer articleId = article.getId();
+        ArticleCategory articleCategory = articleCategoryMapper.findByArticleId(articleId);
+
+        Category category = categoryMapper.selectById(articleCategory.getCategoryId());
+        article.setCategory(category.getName());
+
+        List<ArticleTag> articleTagList = articleTagMapper.findByArticleId(articleId);
+        //拼接标签
+        List<String> tags = new ArrayList<String>();
+        articleTagList.forEach((item) -> {
+            Tag tag = tagMapper.selectById(item.getTagId());
+            tags.add(tag.getName());
+        });
+        String[] tagsArr = new String[tags.size()];
+        article.setTag(tags.toArray(tagsArr));
+    }
+
+}

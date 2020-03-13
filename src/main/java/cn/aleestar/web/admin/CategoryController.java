@@ -1,0 +1,37 @@
+package cn.aleestar.web.admin;
+
+import cn.aleestar.dto.Response;
+import cn.aleestar.entity.Category;
+import cn.aleestar.service.impl.CategoryService;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.web.bind.annotation.*;
+
+@RestController
+@RequestMapping("/category")
+public class CategoryController {
+
+    @Autowired
+    private CategoryService categoryService;
+
+    @PostMapping
+    public Response save(@RequestParam("name") String name){
+        return categoryService.save(name);
+    }
+
+    @DeleteMapping
+    public Response delete(@RequestBody Integer... ids){
+        return categoryService.delete(ids);
+    }
+
+
+    @PutMapping
+    public Response update(@RequestBody Category category){
+        return categoryService.update(category);
+    }
+
+    @GetMapping("/page")
+    public Response page(){
+        return null;
+    }
+
+}

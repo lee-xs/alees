@@ -1,0 +1,42 @@
+package cn.aleestar.service.impl;
+
+import cn.aleestar.entity.User;
+import cn.aleestar.mapper.UserMapper;
+import cn.aleestar.service.IUserService;
+import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.stereotype.Service;
+
+@Service
+public class UserService implements IUserService {
+
+    @Autowired
+    private UserMapper userMapper;
+
+    @Override
+    public void save(User user) {
+        userMapper.insert(user);
+    }
+
+    @Override
+    public void update(User user) {
+        userMapper.updateById(user);
+    }
+
+    @Override
+    public User findByIp(String ip) {
+        return userMapper.findByIp(ip);
+    }
+
+    @Override
+    public Integer findCount() {
+        return userMapper.findCount();
+    }
+
+    @Override
+    public Page<User> page(Integer pageCode, Integer pageSize) {
+        Page<User> page = new Page<>(pageCode, pageSize);
+        page.setRecords(userMapper.findPage(page));
+        return page;
+    }
+}

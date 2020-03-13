@@ -1,0 +1,76 @@
+package cn.aleestar.mapper;
+
+import cn.aleestar.entity.Article;
+import com.baomidou.mybatisplus.core.mapper.BaseMapper;
+import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
+import org.apache.ibatis.annotations.Mapper;
+import org.apache.ibatis.annotations.Select;
+import org.apache.ibatis.annotations.Update;
+
+import java.util.List;
+
+@Mapper
+public interface ArticleMapper extends BaseMapper<Article> {
+
+    @Select("SELECT id FROM x_article ORDER BY id DESC LIMIT 1")
+    Integer findLastId();
+
+    @Update("UPDATE x_article SET views = (views + 1) WHERE id = #{id}")
+    void addViews(Integer id);
+
+    @Update("UPDATE x_article SET likes = (likes + 1) WHERE id = #{id}")
+    void addLikes(Integer id);
+
+    @Update("UPDATE x_article SET comments = (comments + 1) WHERE id = #{id}")
+    void updateComments(Integer id);
+
+    List<Article> findPageByState(Integer state, Page<Article> page);
+
+    @Select("SELECT COUNT(*) FROM x_article")
+    Integer findCount();
+
+    /**
+     * 根据标签查询文章分页
+     * @param name
+     * @param page
+     * @return
+     */
+    List<Article> findPageByCategory(String name, Page<Article> page);
+
+    /**
+     * 根据分类查询文章分页
+     * @param tagId
+     * @param page
+     * @return
+     */
+    List<Article> findPageByTagId(Integer tagId, Page<Article> page);
+
+    /**
+     * 查询热门文章
+     * @return
+     */
+    @Select("SELECT * FROM x_article a ORDER BY views DESC,likes DESC,comments DESC LIMIT 5")
+    List<Article> findHot();
+
+    /**
+     * 查询所有文章
+     * @return
+     */
+    @Select("SELECT * FROM x_article")
+    List<Article> findAll();
+
+    /**
+     * 按年月查询所有日期
+     * @return
+     */
+    @Select("SELECT DISTINCT DATE_FORMAT(publish_time,'%Y-%m') FROM x_article ORDER BY DATE_FORMAT(publish_time,'%Y-%m') DESC")
+    List<String> findDateList();
+
+    /**
+     * 按年月查询文章列表
+     * @param time
+     * @return
+     */
+    @Select("SELECT * FROM x_article WHERE publish_time LIKE CONCAT('%',#{time},'%') ORDER BY publish_time DESC")
+    List<Article> findByDate(String time);
+}

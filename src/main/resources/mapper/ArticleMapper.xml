@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd" >
+<mapper namespace="cn.aleestar.mapper.ArticleMapper" >
+
+    <resultMap id="baseResultMap" type="cn.aleestar.entity.Article">
+        <id column="id" property="id" jdbcType="INTEGER"/>
+        <result column="title" property="title" jdbcType="VARCHAR"/>
+        <result column="author" property="author" jdbcType="VARCHAR"/>
+        <result column="cover" property="cover" jdbcType="VARCHAR"/>
+        <result column="content" property="content" jdbcType="VARCHAR"/>
+        <result column="url" property="url" jdbcType="VARCHAR"/>
+        <result column="summary" property="summary" jdbcType="VARCHAR"/>
+        <result column="state" property="state" jdbcType="INTEGER"/>
+        <result column="views" property="views" jdbcType="INTEGER"/>
+        <result column="likes" property="likes" jdbcType="INTEGER"/>
+        <result column="comments" property="comments" jdbcType="INTEGER"/>
+        <result column="source" property="source" jdbcType="INTEGER"/>
+        <result column="allow_comment" property="allowComment" jdbcType="INTEGER"/>
+        <result column="publish_time" property="publishTime" jdbcType="TIMESTAMP"/>
+        <result column="edit_time" property="editTime" jdbcType="TIMESTAMP"/>
+        <result column="create_time" property="createTime" jdbcType="TIMESTAMP"/>
+    </resultMap>
+
+    <select id="findPageByState" resultMap="baseResultMap">
+        SELECT * FROM x_article
+        <where>
+            <if test="state != null"> state = #{state}</if>
+        </where>
+        ORDER BY publish_time DESC
+    </select>
+
+    <select id="findPageByCategory" parameterType="java.lang.String" resultMap="baseResultMap">
+        SELECT a.* FROM x_article a
+        LEFT JOIN x_article_category ac ON a.id = ac.article_id
+        LEFT JOIN x_category c ON ac.category_id = c.id
+        WHERE c.name = #{name}
+        ORDER BY a.publish_time DESC
+    </select>
+
+    <select id="findPageByTagId" parameterType="java.lang.Integer" resultMap="baseResultMap">
+        SELECT a.* FROM x_article a
+        LEFT JOIN x_article_tag at ON a.id = at.article_id
+        LEFT JOIN x_tag t ON at.tag_id = t.id
+        WHERE t.id = #{tagId}
+        ORDER BY a.publish_time DESC
+    </select>
+
+</mapper>
