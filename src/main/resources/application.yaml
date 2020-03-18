@@ -7,17 +7,17 @@ spring:
     druid:
       driver-class-name: com.mysql.cj.jdbc.Driver
       username: root
-      password: 123456
-      url: jdbc:mysql://localhost:3306/xblog?useUnicode=true&characterEncoding=UTF-8&useSSL=false&serverTimezone=Asia/Shanghai
+      password: abc123
+      url: jdbc:mysql://aleestar.cn:3306/aleestar?useUnicode=true&characterEncoding=UTF-8&useSSL=false&serverTimezone=Asia/Shanghai
   redis:
     # Redis数据库索引（默认为0）
     database: 0
     # Redis服务器地址
-    host: 127.0.0.1
+    host: aleestar.cn
     # Redis服务器连接端口
     port: 6379
     # Redis服务器连接密码（默认为空）
-    password:
+    password: abc123
     # 连接超时时间（毫秒）
     timeout: 6000
     jedis:
@@ -46,5 +46,5 @@ mybatis-plus:
 qiniu:
   accessKey: 0qh-mgLFKmIl_fxb05bvDpMvgBNAGAocJ76hYKH5
   secretKey: TEqAXQagJYqS_S9xXKj9KpLQjFXshIlha86kWluS
-  bucket: rans
+  bucket: aleestar
   path: http://cdn.aleestar.cn

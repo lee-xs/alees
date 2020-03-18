@@ -5,12 +5,14 @@ import com.baomidou.mybatisplus.annotation.TableId;
 import com.baomidou.mybatisplus.annotation.TableName;
 import com.fasterxml.jackson.annotation.JsonFormat;
 import lombok.Data;
+import lombok.experimental.Accessors;
 import org.springframework.format.annotation.DateTimeFormat;
 
 import java.io.Serializable;
 import java.util.Date;
 
 @Data
+@Accessors(chain = true)
 @TableName(value = "x_image")
 public class Image implements Serializable {
 
@@ -28,6 +30,11 @@ public class Image implements Serializable {
      * 图片url
      */
     private String url;
+
+    /**
+     * 存储方式标识
+     */
+    private String sign;
 
     /**
      * 上传日期

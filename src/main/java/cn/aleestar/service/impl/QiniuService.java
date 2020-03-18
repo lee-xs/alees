@@ -1,8 +1,10 @@
 package cn.aleestar.service.impl;
 
 import cn.aleestar.config.QiniuProperties;
+import cn.aleestar.dto.UploadConst;
 import cn.aleestar.entity.Image;
 import cn.aleestar.service.IQiniuService;
+import cn.aleestar.utils.CommonUtils;
 import com.alibaba.fastjson.JSON;
 import com.qiniu.common.QiniuException;
 import com.qiniu.http.Response;
@@ -16,7 +18,6 @@ import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
 
 import java.io.InputStream;
-import java.text.SimpleDateFormat;
 import java.util.Date;
 
 @Slf4j
@@ -46,7 +47,7 @@ public class QiniuService implements IQiniuService {
      */
     @Override
     public Image upload(InputStream file, String fileName) throws QiniuException {
-        fileName = format(fileName);
+        fileName = CommonUtils.format(fileName);
         //默认不指定key的情况下，以文件内容的hash值作为文件名
         Response response = uploadManager.put(file, fileName, uploadToken(), null, null);
         int retry = 0;
@@ -64,6 +65,7 @@ public class QiniuService implements IQiniuService {
         Image image = new Image();
         image.setUrl(url);
         image.setPath(path);
+        image.setSign(UploadConst.QINIU);
         image.setUploadTime(new Date());
         imageService.save(image);
         imageService.findImageByPath(path);
@@ -95,14 +97,5 @@ public class QiniuService implements IQiniuService {
         return auth.uploadToken(qiniuProperties.getBucket(), null, 3600, null);
     }
 
-    /**
-     * 将原来的文件名拼接上时间日期
-     * @param fileName
-     * @return
-     */
-    private String format(String fileName){
-        StringBuffer sb = new StringBuffer(fileName);
-        SimpleDateFormat sdf = new SimpleDateFormat("yyyyMMddhhmmss");
-        return sb.replace(sb.indexOf("."), sb.indexOf(".") + 1, sdf.format(new Date()) + ".").toString();
-    }
+
 }

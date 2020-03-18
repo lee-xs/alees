@@ -1,6 +1,7 @@
 package cn.aleestar.service.impl;
 
 import cn.aleestar.dto.Response;
+import cn.aleestar.dto.UploadConst;
 import cn.aleestar.entity.Image;
 import cn.aleestar.enums.ResponseEnum;
 import cn.aleestar.mapper.ImageMapper;
@@ -19,13 +20,16 @@ public class ImageService implements IImageService {
     @Autowired
     private QiniuService qiniuService;
 
+    @Autowired
+    private UpYunService upYunService;
+
     @Override
     public void save(Image image) {
         imageMapper.insert(image);
     }
 
     /**
-     * 删除数据库图片 并删除七牛云图片
+     * 删除数据库图片 并删除云存储的图片
      * @param id
      * @return
      */
@@ -33,13 +37,16 @@ public class ImageService implements IImageService {
     public Response delete(Integer id)  {
         Image image = imageMapper.selectById(id);
         if(imageMapper.deleteById(id) == 1){
-            try{
-                if(qiniuService.delete(image.getPath())){
-                    return Response.info(ResponseEnum.ERR);
+            if(image.getSign().equals(UploadConst.QINIU)){
+                try {
+                    qiniuService.delete(image.getPath());
+                } catch (QiniuException e) {
+                    e.printStackTrace();
                 }
-            }catch (QiniuException e){
-                return Response.info(ResponseEnum.SYSTEM_UNKNOWN_ERROR);
+            }else if(image.getSign().equals(UploadConst.UPYUN)){
+                upYunService.delete(image.getPath());
             }
+            return Response.info(ResponseEnum.DELETE_OK);
         }
         return Response.info(ResponseEnum.DELETE_ERR);
     }

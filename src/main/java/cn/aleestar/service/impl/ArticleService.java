@@ -302,6 +302,28 @@ public class ArticleService implements IArticleService {
         return archivesList;
     }
 
+    @Override
+    public Page<Article> findDrafts(Integer pageCode, Integer pageSize) {
+        Page<Article> page = new Page<>(pageCode, pageSize);
+        page.setRecords(articleMapper.findDrafts(page));
+
+//        page.getRecords().forEach((article) -> {
+//            findCategoryTag(article);
+//        });
+        return page;
+    }
+
+    @Override
+    public Page<Article> findRecycle(Integer pageCode, Integer pageSize) {
+        Page<Article> page = new Page<>(pageCode, pageSize);
+        page.setRecords(articleMapper.findRecycle(page));
+
+//        page.getRecords().forEach((article) -> {
+//            findCategoryTag(article);
+//        });
+        return page;
+    }
+
 
     /**
      * 更新查看量

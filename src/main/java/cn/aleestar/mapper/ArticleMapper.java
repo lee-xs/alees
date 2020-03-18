@@ -71,6 +71,22 @@ public interface ArticleMapper extends BaseMapper<Article> {
      * @param time
      * @return
      */
-    @Select("SELECT * FROM x_article WHERE publish_time LIKE CONCAT('%',#{time},'%') ORDER BY publish_time DESC")
+    @Select("SELECT * FROM x_article WHERE state = 1 AND publish_time LIKE CONCAT('%',#{time},'%') ORDER BY publish_time DESC")
     List<Article> findByDate(String time);
+
+    /**
+     * 查询草稿箱
+     * @param page
+     * @return
+     */
+    @Select("SELECT * FROM x_article WHERE state = 2")
+    List<Article> findDrafts(Page<Article> page);
+
+    /**
+     * 查询回收站
+     * @param page
+     * @return
+     */
+    @Select("SELECT * FROM x_article WHERE state = 0")
+    List<Article> findRecycle(Page<Article> page);
 }

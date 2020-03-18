@@ -98,4 +98,20 @@ public interface IArticleService {
      * @return
      */
     List<JSONObject> findArchives();
+
+    /**
+     * 查询草稿箱
+     * @param pageCode
+     * @param pageSize
+     * @return
+     */
+    Page<Article> findDrafts(Integer pageCode, Integer pageSize);
+
+    /**
+     * 查询回收站
+     * @param pageCode
+     * @param pageSize
+     * @return
+     */
+    Page<Article> findRecycle(Integer pageCode, Integer pageSize);
 }

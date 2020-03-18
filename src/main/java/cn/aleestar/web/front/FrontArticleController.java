@@ -83,4 +83,26 @@ public class FrontArticleController {
     public Response findArchives(){
         return Response.info(ResponseEnum.OK, articleService.findArchives());
     }
+
+    @GetMapping("/drafts")
+    public Response findDrafts(
+            @RequestParam(value = "pageCode", required = false, defaultValue = "1") Integer pageCode,
+            @RequestParam(value = "pageSize", required = true) Integer pageSize){
+        if(CheckUtils.isNullInt(pageSize)){
+            return Response.info(ResponseEnum.PARAMETER_ERROR);
+        }
+        return Response.info(ResponseEnum.OK, articleService.findDrafts(pageCode, pageSize));
+    }
+
+    @GetMapping("/recycle")
+    public Response findRecycle(
+            @RequestParam(value = "pageCode", required = false, defaultValue = "1") Integer pageCode,
+            @RequestParam(value = "pageSize", required = true) Integer pageSize){
+        if(CheckUtils.isNullInt(pageSize)){
+            return Response.info(ResponseEnum.PARAMETER_ERROR);
+        }
+        return Response.info(ResponseEnum.OK, articleService.findRecycle(pageCode, pageSize));
+    }
+
+
 }
