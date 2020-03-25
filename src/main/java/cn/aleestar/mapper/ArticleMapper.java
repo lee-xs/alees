@@ -1,5 +1,6 @@
 package cn.aleestar.mapper;
 
+import cn.aleestar.dto.Response;
 import cn.aleestar.entity.Article;
 import com.baomidou.mybatisplus.core.mapper.BaseMapper;
 import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
@@ -79,7 +80,7 @@ public interface ArticleMapper extends BaseMapper<Article> {
      * @param page
      * @return
      */
-    @Select("SELECT * FROM x_article WHERE state = 2")
+    @Select("SELECT * FROM x_article WHERE state = 2 ORDER BY create_time DESC")
     List<Article> findDrafts(Page<Article> page);
 
     /**
@@ -87,6 +88,13 @@ public interface ArticleMapper extends BaseMapper<Article> {
      * @param page
      * @return
      */
-    @Select("SELECT * FROM x_article WHERE state = 0")
+    @Select("SELECT * FROM x_article WHERE state = 0 ORDER BY edit_time DESC")
     List<Article> findRecycle(Page<Article> page);
+
+    /**
+     * 移送至回收站
+     * @param id
+     */
+    @Update("UPDATE x_article SET state = 0 WHERE id = #{id}")
+    void moveRecycle(Integer id);
 }

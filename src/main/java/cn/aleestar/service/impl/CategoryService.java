@@ -7,6 +7,7 @@ import cn.aleestar.enums.ResponseEnum;
 import cn.aleestar.mapper.CategoryMapper;
 import cn.aleestar.service.ICategoryService;
 import cn.aleestar.utils.CheckUtils;
+import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.cache.annotation.CacheEvict;
 import org.springframework.cache.annotation.Cacheable;
@@ -78,6 +79,14 @@ public class CategoryService implements ICategoryService {
     @Override
     public Category findByName(String name) {
         return categoryMapper.findByName(name);
+    }
+
+    @Override
+    public Page<Category> findPage(Integer pageCode, Integer pageSize) {
+        Page<Category> page = new Page<>(pageCode, pageSize);
+        page.setRecords(categoryMapper.findPage(page));
+
+        return page;
     }
 
     @Override

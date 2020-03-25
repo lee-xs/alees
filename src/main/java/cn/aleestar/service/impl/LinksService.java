@@ -8,6 +8,8 @@ import cn.aleestar.enums.ResponseEnum;
 import cn.aleestar.mapper.LinksMapper;
 import cn.aleestar.service.ILinksService;
 import cn.aleestar.utils.CheckUtils;
+import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
+import io.swagger.models.auth.In;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.cache.annotation.CacheEvict;
 import org.springframework.cache.annotation.Cacheable;
@@ -22,6 +24,12 @@ public class LinksService implements ILinksService {
 
     @Autowired
     private LinksMapper linksMapper;
+
+
+    @Override
+    public Response add(Links links) {
+        return Response.info(ResponseEnum.OK, linksMapper.insert(links));
+    }
 
     @Override
     @CacheEvict(value = CacheConst.LINKS, allEntries = true, beforeInvocation = true)
@@ -40,23 +48,21 @@ public class LinksService implements ILinksService {
     }
 
     /**
-     * 更新友链至正常状态
+     * 更新友链状态
      * @param id
      * @return
      */
     @Override
     @CacheEvict(value = CacheConst.LINKS, allEntries = true, beforeInvocation = true)
-    public Response updateState(Integer id) {
-        if(linksMapper.updateState(id, LinksStateEnum.NORMAL.getState()) == 0){
+    public Response updateState(Integer id, Integer state) {
+        if(linksMapper.updateState(id, state) == 0){
             return Response.info(ResponseEnum.ERR);
         }
         return Response.info(ResponseEnum.OK);
     }
 
     /**
-     * 假性删除
-     *
-     * 将友链状态修改至 取消 删除 2
+     * 删除
      * @param ids
      * @return
      */
@@ -69,7 +75,7 @@ public class LinksService implements ILinksService {
         }
         int index = 0;
         for(Integer id : ids){
-            linksMapper.updateState(id, LinksStateEnum.CANCEL.getState());
+            linksMapper.deleteById(id);
             index++;
         }
         if(ids.length != index){
@@ -87,6 +93,21 @@ public class LinksService implements ILinksService {
     public List<Links> findAll() {
         return linksMapper.findAll();
     }
+
+    @Override
+    public Page<Links> findPage(Integer pageCode, Integer pageSize) {
+        Page<Links> page = new Page<>(pageCode, pageSize);
+        page.setRecords(linksMapper.findPage(page));
+
+        return page;
+    }
+
+    @Override
+    public Response update(Links links) {
+        linksMapper.updateById(links);
+        return Response.info(ResponseEnum.OK);
+    }
+
 
 
 }

@@ -116,12 +116,17 @@ public class ArticleService implements IArticleService {
     public Response update(Article article) {
         Integer articleId = article.getId();
         Article oldArticle = articleMapper.selectById(articleId);
+        findCategoryTag(oldArticle);
 
         //过滤MD格式文章内容 - 设置摘要
         String summary = HtmlTagFiltrationUtils.filterHtmlTag(article.getContent());
         StringBuffer sb = new StringBuffer(summary);
+        Date now = new Date();
         article.setSummary(sb.substring(0, 80));
-        article.setEditTime(new Date());
+        article.setEditTime(now);
+        if(article.getState() == ArticleStateEnum.PUBLISHED.getState()){
+            article.setPublishTime(now);
+        }
 
         //更新分类关联
         if(!oldArticle.getCategory().equals(article.getCategory())){
@@ -307,9 +312,9 @@ public class ArticleService implements IArticleService {
         Page<Article> page = new Page<>(pageCode, pageSize);
         page.setRecords(articleMapper.findDrafts(page));
 
-//        page.getRecords().forEach((article) -> {
-//            findCategoryTag(article);
-//        });
+        page.getRecords().forEach((article) -> {
+            findCategoryTag(article);
+        });
         return page;
     }
 
@@ -318,10 +323,17 @@ public class ArticleService implements IArticleService {
         Page<Article> page = new Page<>(pageCode, pageSize);
         page.setRecords(articleMapper.findRecycle(page));
 
-//        page.getRecords().forEach((article) -> {
-//            findCategoryTag(article);
-//        });
+        page.getRecords().forEach((article) -> {
+            findCategoryTag(article);
+        });
         return page;
+    }
+
+    @Override
+    @CacheEvict(value = {CacheConst.ARTICLE_NAME, CacheConst.ARTICLE_LIST}, allEntries = true, beforeInvocation = true)
+    public Response moveRecycle(Integer id) {
+        articleMapper.moveRecycle(id);
+        return Response.info(ResponseEnum.OK);
     }
 
 

@@ -114,4 +114,11 @@ public interface IArticleService {
      * @return
      */
     Page<Article> findRecycle(Integer pageCode, Integer pageSize);
+
+    /**
+     * 移送至回收站
+     * @param id
+     * @return
+     */
+    Response moveRecycle(Integer id);
 }

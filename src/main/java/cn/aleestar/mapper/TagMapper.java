@@ -2,6 +2,7 @@ package cn.aleestar.mapper;
 
 import cn.aleestar.entity.Tag;
 import com.baomidou.mybatisplus.core.mapper.BaseMapper;
+import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
 import org.apache.ibatis.annotations.Mapper;
 import org.apache.ibatis.annotations.Select;
 import org.apache.ibatis.annotations.Update;
@@ -22,4 +23,7 @@ public interface TagMapper extends BaseMapper<Tag> {
 
     @Select("SELECT * FROM x_tag ORDER BY count DESC")
     List<Tag> findAll();
+
+    @Select("SELECT * FROM x_tag")
+    List<Tag> findPage(Page<Tag> page);
 }

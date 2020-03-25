@@ -2,7 +2,9 @@ package cn.aleestar.service;
 
 
 import cn.aleestar.dto.Response;
+import cn.aleestar.entity.Article;
 import cn.aleestar.entity.Category;
+import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
 
 import java.util.List;
 
@@ -52,4 +54,12 @@ public interface ICategoryService {
      * @return
      */
     Category findByName(String name);
+
+    /**
+     * 分页
+     * @param pageCode
+     * @param pageSize
+     * @return
+     */
+    Page<Category> findPage(Integer pageCode, Integer pageSize);
 }

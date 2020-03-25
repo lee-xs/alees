@@ -7,6 +7,7 @@ import cn.aleestar.enums.ResponseEnum;
 import cn.aleestar.mapper.TagMapper;
 import cn.aleestar.service.ITagService;
 import cn.aleestar.utils.CheckUtils;
+import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.cache.annotation.CacheEvict;
 import org.springframework.cache.annotation.Cacheable;
@@ -92,6 +93,14 @@ public class TagService implements ITagService {
     @Cacheable(value = CacheConst.TAG)
     public List<Tag> findAll() {
         return tagMapper.findAll();
+    }
+
+    @Override
+    public Page<Tag> findPage(Integer pageCode, Integer pageSize) {
+        Page<Tag> page = new Page<>(pageCode, pageSize);
+        page.setRecords(tagMapper.findPage(page));
+
+        return page;
     }
 
 }

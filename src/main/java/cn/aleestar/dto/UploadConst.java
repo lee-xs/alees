@@ -15,6 +15,6 @@ public class UploadConst {
     /**
      * 默认上传到七牛
      */
-    public static String uploadMode = UploadConst.UPYUN;
+    public static String uploadMode = UploadConst.QINIU;
 
 }

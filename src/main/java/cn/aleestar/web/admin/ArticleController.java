@@ -18,6 +18,11 @@ public class ArticleController {
         return articleService.save(article);
     }
 
+    @DeleteMapping("/recycle/{id}")
+    public Response moveRecycle(@PathVariable Integer id){
+        return articleService.moveRecycle(id);
+    }
+
     @DeleteMapping
     public Response delete(@RequestBody Integer... ids){
         return articleService.delete(ids);

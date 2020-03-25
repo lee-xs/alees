@@ -1,7 +1,9 @@
 package cn.aleestar.mapper;
 
+import cn.aleestar.entity.Article;
 import cn.aleestar.entity.Category;
 import com.baomidou.mybatisplus.core.mapper.BaseMapper;
+import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
 import org.apache.ibatis.annotations.Mapper;
 import org.apache.ibatis.annotations.Select;
 import org.apache.ibatis.annotations.Update;
@@ -22,4 +24,7 @@ public interface CategoryMapper extends BaseMapper<Category> {
 
     @Select("SELECT * FROM x_category")
     List<Category> findAll();
+
+    @Select("SELECT * FROM x_category")
+    List<Category> findPage(Page<Category> page);
 }

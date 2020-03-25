@@ -2,6 +2,7 @@ package cn.aleestar.mapper;
 
 import cn.aleestar.entity.Links;
 import com.baomidou.mybatisplus.core.mapper.BaseMapper;
+import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
 import org.apache.ibatis.annotations.Mapper;
 import org.apache.ibatis.annotations.Select;
 import org.apache.ibatis.annotations.Update;
@@ -16,4 +17,7 @@ public interface LinksMapper extends BaseMapper<Links> {
 
     @Select("SELECT * FROM x_links WHERE state = 1")
     List<Links> findAll();
+
+    @Select("SELECT * FROM x_links ORDER BY created DESC")
+    List<Links> findPage(Page<Links> page);
 }

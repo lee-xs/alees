@@ -2,6 +2,7 @@ package cn.aleestar.web.admin;
 
 import cn.aleestar.dto.Response;
 import cn.aleestar.entity.Category;
+import cn.aleestar.enums.ResponseEnum;
 import cn.aleestar.service.impl.CategoryService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.*;
@@ -30,8 +31,9 @@ public class CategoryController {
     }
 
     @GetMapping("/page")
-    public Response page(){
-        return null;
+    public Response page(@RequestParam(value = "pageCode", required = false, defaultValue = "1") Integer pageCode,
+                         @RequestParam(value = "pageSize", required = true) Integer pageSize){
+        return Response.info(ResponseEnum.OK, categoryService.findPage(pageCode, pageSize));
     }
 
 }

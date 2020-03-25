@@ -47,4 +47,4 @@ qiniu:
   accessKey: 0qh-mgLFKmIl_fxb05bvDpMvgBNAGAocJ76hYKH5
   secretKey: TEqAXQagJYqS_S9xXKj9KpLQjFXshIlha86kWluS
   bucket: aleestar
-  path: http://cdn.aleestar.cn
+  path: http://qiniu.aleestar.cn

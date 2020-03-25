@@ -18,7 +18,7 @@ public enum ResponseEnum {
     CONTENT_NOT_EXISTS(ResponseStatus.ERR,"内容不存在"),
     UPLOAD_OK(ResponseStatus.OK, "上传成功！"),
     UPLOAD_ERR(ResponseStatus.ERR, "上传失败！"),
-    DELETE_OK(ResponseStatus.ERR, "删除成功！"),
+    DELETE_OK(ResponseStatus.OK, "删除成功！"),
     DELETE_ERR(ResponseStatus.ERR, "删除失败！"),
     LIKE_OK(ResponseStatus.OK, "点赞成功！"),
     LIKE_ERR(ResponseStatus.ERR, "不能重复点赞");

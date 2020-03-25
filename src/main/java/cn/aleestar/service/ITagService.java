@@ -2,6 +2,7 @@ package cn.aleestar.service;
 
 import cn.aleestar.dto.Response;
 import cn.aleestar.entity.Tag;
+import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
 
 import java.util.List;
 
@@ -20,4 +21,6 @@ public interface ITagService {
     Tag findByName(String tagName);
 
     List<Tag> findAll();
+
+    Page<Tag> findPage(Integer pageCode, Integer pageSize);
 }
