@@ -14,7 +14,7 @@ import java.io.Serializable;
 @NoArgsConstructor
 @AllArgsConstructor
 @ToString
-@TableName(value = "x_admin")
+@TableName(value = "x_menu")
 public class Menu implements Serializable {
 
     @TableId(type = IdType.AUTO)

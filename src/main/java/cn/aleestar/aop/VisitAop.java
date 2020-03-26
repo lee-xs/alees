@@ -4,7 +4,12 @@ import cn.aleestar.entity.User;
 import cn.aleestar.service.impl.UserService;
 import cn.aleestar.utils.IpUtils;
 import lombok.extern.slf4j.Slf4j;
+import org.apache.shiro.SecurityUtils;
+import org.apache.shiro.session.Session;
+import org.apache.shiro.subject.Subject;
+import org.apache.shiro.web.servlet.Cookie;
 import org.aspectj.lang.ProceedingJoinPoint;
+import org.aspectj.lang.annotation.After;
 import org.aspectj.lang.annotation.Around;
 import org.aspectj.lang.annotation.Aspect;
 import org.aspectj.lang.annotation.Pointcut;
@@ -58,6 +63,15 @@ public class VisitAop {
         //返回原本应该执行的方法的返回值
         return result;
     }
+//SecurityUtils.getSubject()
+//    @After("executionService()")
+//    public Object after(){
+//
+//        Subject subject =  SecurityUtils.getSubject();
+//        Session session = subject.getSession();
+//
+//
+//    }
 
 
 }

@@ -12,12 +12,12 @@ import java.util.List;
 @Mapper
 public interface MenuMapper extends BaseMapper<Menu> {
 
-    @Select("SELECT * FROM x_menu ORDER BY weight")
+    @Select("SELECT * FROM x_menu WHERE state = 1 ORDER BY weight")
     List<Menu> findAll();
 
     @Select("SELECT * FROM x_menu ORDER BY weight")
     List<Menu> findPage(Page<Menu> page);
 
     @Update("UPDATE x_menu SET state = #{state} WHERE id =#{id}")
-    Object updateState(Integer id, Integer state);
+    void updateState(Integer id, Integer state);
 }

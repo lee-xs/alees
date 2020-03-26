@@ -8,6 +8,7 @@ import cn.aleestar.mapper.MenuMapper;
 import cn.aleestar.service.IMenuService;
 import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.cache.annotation.CacheEvict;
 import org.springframework.cache.annotation.Cacheable;
 import org.springframework.stereotype.Service;
 
@@ -26,16 +27,19 @@ public class MenuService implements IMenuService {
     }
 
     @Override
+    @CacheEvict(value = CacheConst.MENU, allEntries = true, beforeInvocation = true)
     public Response save(Menu menu) {
         return Response.info(ResponseEnum.OK, menuMapper.insert(menu));
     }
 
     @Override
+    @CacheEvict(value = CacheConst.MENU, allEntries = true, beforeInvocation = true)
     public Response delete(Integer id) {
         return Response.info(ResponseEnum.OK, menuMapper.deleteById(id));
     }
 
     @Override
+    @CacheEvict(value = CacheConst.MENU, allEntries = true, beforeInvocation = true)
     public Response update(Menu menu) {
         return Response.info(ResponseEnum.OK, menuMapper.updateById(menu));
     }
@@ -49,7 +53,9 @@ public class MenuService implements IMenuService {
     }
 
     @Override
+    @CacheEvict(value = CacheConst.MENU, allEntries = true, beforeInvocation = true)
     public Response updateState(Integer id, Integer state) {
-        return Response.info(ResponseEnum.OK, menuMapper.updateState(id, state));
+        menuMapper.updateState(id, state);
+        return Response.info(ResponseEnum.OK);
     }
 }
