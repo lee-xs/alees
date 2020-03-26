@@ -8,16 +8,11 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.*;
 
 @RestController
-@RequestMapping("/site")
+@RequestMapping("/admin/site")
 public class SiteController {
 
     @Autowired
     private SiteService siteService;
-
-    @GetMapping("/info")
-    public Response siteInfo(){
-        return Response.info(ResponseEnum.OK, siteService.siteInfo());
-    }
 
     @PutMapping
     public Response updateInfo(@RequestBody Site site){

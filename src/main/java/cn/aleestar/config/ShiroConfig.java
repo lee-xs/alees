@@ -1,5 +1,6 @@
 package cn.aleestar.config;
 
+import cn.aleestar.filter.MyShiroFilter;
 import cn.aleestar.realm.AdminRealm;
 import lombok.extern.slf4j.Slf4j;
 import org.apache.shiro.authc.credential.HashedCredentialsMatcher;
@@ -13,6 +14,7 @@ import org.springframework.beans.factory.annotation.Qualifier;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 
+import javax.servlet.Filter;
 import java.util.LinkedHashMap;
 import java.util.Map;
 
@@ -32,10 +34,15 @@ public class ShiroConfig {
         //设置安全管理器 SecurityManager
         shiroFilterFactoryBean.setSecurityManager(securityManager);
 
+        //设置自定义filter返回数据
+        Map<String, Filter> filters = shiroFilterFactoryBean.getFilters();
+        filters.put("authc", new MyShiroFilter());
+        shiroFilterFactoryBean.setFilters(filters);
+
         //设置登陆页面
-        shiroFilterFactoryBean.setLoginUrl("/login");
+        //shiroFilterFactoryBean.setLoginUrl("/login");
         //未认证的跳转页面
-        shiroFilterFactoryBean.setUnauthorizedUrl("/login");
+        //shiroFilterFactoryBean.setUnauthorizedUrl("/login");
 
         /**
          * 常见过滤器:
@@ -48,13 +55,13 @@ public class ShiroConfig {
          */
         Map<String,String> filterChainDefinitionMap = new LinkedHashMap<>();
         //静态资源
-        filterChainDefinitionMap.put("/upload","anon");
+        //filterChainDefinitionMap.put("/upload","anon");
 
         //直接访问
         //filterChainDefinitionMap.put("/admin/login","anon");
         //filterChainDefinitionMap.put("/admin/image/**","anon");
         //认证访问
-        //filterChainDefinitionMap.put("/admin/**","authc");
+        filterChainDefinitionMap.put("/admin/**","authc");
 
         shiroFilterFactoryBean.setFilterChainDefinitionMap(filterChainDefinitionMap);
         return shiroFilterFactoryBean;

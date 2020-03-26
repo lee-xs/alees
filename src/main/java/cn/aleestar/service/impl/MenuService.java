@@ -1,0 +1,55 @@
+package cn.aleestar.service.impl;
+
+import cn.aleestar.dto.CacheConst;
+import cn.aleestar.dto.Response;
+import cn.aleestar.entity.Menu;
+import cn.aleestar.enums.ResponseEnum;
+import cn.aleestar.mapper.MenuMapper;
+import cn.aleestar.service.IMenuService;
+import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.cache.annotation.Cacheable;
+import org.springframework.stereotype.Service;
+
+import java.util.List;
+
+@Service
+public class MenuService implements IMenuService {
+
+    @Autowired
+    private MenuMapper menuMapper;
+
+    @Override
+    @Cacheable(value = CacheConst.MENU)
+    public List<Menu> findAll() {
+        return menuMapper.findAll();
+    }
+
+    @Override
+    public Response save(Menu menu) {
+        return Response.info(ResponseEnum.OK, menuMapper.insert(menu));
+    }
+
+    @Override
+    public Response delete(Integer id) {
+        return Response.info(ResponseEnum.OK, menuMapper.deleteById(id));
+    }
+
+    @Override
+    public Response update(Menu menu) {
+        return Response.info(ResponseEnum.OK, menuMapper.updateById(menu));
+    }
+
+    @Override
+    public Page<Menu> findPage(Integer pageCode, Integer pageSize) {
+        Page<Menu> page = new Page<>(pageCode, pageSize);
+        page.setRecords(menuMapper.findPage(page));
+
+        return page;
+    }
+
+    @Override
+    public Response updateState(Integer id, Integer state) {
+        return Response.info(ResponseEnum.OK, menuMapper.updateState(id, state));
+    }
+}

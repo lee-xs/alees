@@ -41,4 +41,10 @@ public class FrontSiteController {
         return Response.info(ResponseEnum.OK, o);
     }
 
+
+    @GetMapping("/info")
+    public Response siteInfo(){
+        return Response.info(ResponseEnum.OK, siteService.siteInfo());
+    }
+
 }

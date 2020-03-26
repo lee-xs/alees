@@ -6,7 +6,7 @@ import cn.aleestar.service.impl.SlideService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.*;
 
-@RequestMapping("/slide")
+@RequestMapping("/admin/slide")
 @RestController
 public class SlideController {
 

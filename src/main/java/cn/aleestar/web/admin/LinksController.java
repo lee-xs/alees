@@ -7,7 +7,7 @@ import cn.aleestar.service.impl.LinksService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.*;
 
-@RequestMapping("links")
+@RequestMapping("/admin/links")
 @RestController
 public class LinksController {
 

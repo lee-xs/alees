@@ -2,7 +2,9 @@ package cn.aleestar.exception;
 
 import cn.aleestar.dto.Response;
 import cn.aleestar.enums.HttpExceptionEnum;
+import cn.aleestar.enums.ResponseEnum;
 import lombok.extern.slf4j.Slf4j;
+import org.apache.shiro.authz.UnauthorizedException;
 import org.springframework.beans.ConversionNotSupportedException;
 import org.springframework.beans.TypeMismatchException;
 import org.springframework.http.converter.HttpMessageNotReadableException;
@@ -14,6 +16,7 @@ import org.springframework.web.bind.MethodArgumentNotValidException;
 import org.springframework.web.bind.MissingPathVariableException;
 import org.springframework.web.bind.MissingServletRequestParameterException;
 import org.springframework.web.bind.ServletRequestBindingException;
+import org.springframework.web.bind.annotation.ControllerAdvice;
 import org.springframework.web.bind.annotation.ExceptionHandler;
 import org.springframework.web.bind.annotation.ResponseBody;
 import org.springframework.web.context.request.async.AsyncRequestTimeoutException;
@@ -24,7 +27,7 @@ import java.net.BindException;
 
 @Slf4j
 @ResponseBody
-//@ControllerAdvice
+@ControllerAdvice
 public class GlobalExceptionHandler {
 
     /**
@@ -169,6 +172,17 @@ public class GlobalExceptionHandler {
     @ExceptionHandler(Exception.class)
     public Response exception(){
         return Response.info(HttpExceptionEnum.SYSTEM_UNKNOWN_ERROR);
+    }
+
+
+
+    /**
+     * 用户无操作权限
+     * @return
+     */
+    @ExceptionHandler(UnauthorizedException.class)
+    public Response unauthorizedException(){
+        return Response.info(ResponseEnum.ERR);
     }
 
 }

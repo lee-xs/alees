@@ -18,4 +18,6 @@ public class CacheConst {
 
     public static final String ARTICLE_LIST = "articleList";
 
+    public static final String MENU = "menu";
+
 }
