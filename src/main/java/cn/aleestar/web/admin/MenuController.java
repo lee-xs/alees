@@ -35,11 +35,4 @@ public class MenuController {
         return menuService.updateState(id, state);
     }
 
-
-    @GetMapping("/page")
-    public Response page(@RequestParam(value = "pageCode", required = false, defaultValue = "1") Integer pageCode,
-                         @RequestParam(value = "pageSize", required = true) Integer pageSize){
-        return Response.info(ResponseEnum.OK, menuService.findPage(pageCode, pageSize));
-    }
-
 }

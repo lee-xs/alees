@@ -22,11 +22,5 @@ public class ImageController {
         return imageService.findAll();
     }
 
-    @GetMapping("/page")
-    public Response page(
-            @RequestParam(value = "pageCode", required = false, defaultValue = "1") Integer pageCode,
-            @RequestParam(value = "pageSize", required = true) Integer pageSize){
-         return imageService.findPage(pageCode, pageSize);
-    }
 
 }

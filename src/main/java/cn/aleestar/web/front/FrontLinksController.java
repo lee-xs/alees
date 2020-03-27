@@ -24,4 +24,10 @@ public class FrontLinksController {
         return Response.info(ResponseEnum.OK, linksService.findAll());
     }
 
+    @GetMapping("/page")
+    public Response page(@RequestParam(value = "pageCode", required = false, defaultValue = "1") Integer pageCode,
+                         @RequestParam(value = "pageSize", required = true) Integer pageSize){
+        return Response.info(ResponseEnum.OK, linksService.findPage(pageCode, pageSize));
+    }
+
 }

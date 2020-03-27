@@ -29,11 +29,6 @@ public class LinksController {
         return linksService.delete(ids);
     }
 
-    @GetMapping("/page")
-    public Response page(@RequestParam(value = "pageCode", required = false, defaultValue = "1") Integer pageCode,
-                         @RequestParam(value = "pageSize", required = true) Integer pageSize){
-        return Response.info(ResponseEnum.OK, linksService.findPage(pageCode, pageSize));
-    }
 
     @PostMapping("/add")
     public Response add(@RequestBody Links links){

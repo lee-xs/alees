@@ -6,6 +6,7 @@ import cn.aleestar.service.impl.CategoryService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 
 @RequestMapping("/category")
@@ -22,6 +23,13 @@ public class FrontCategoryController {
     @GetMapping("/all")
     public Response findAll(){
         return Response.info(ResponseEnum.OK, categoryService.findAll());
+    }
+
+
+    @GetMapping("/page")
+    public Response page(@RequestParam(value = "pageCode", required = false, defaultValue = "1") Integer pageCode,
+                         @RequestParam(value = "pageSize", required = true) Integer pageSize){
+        return Response.info(ResponseEnum.OK, categoryService.findPage(pageCode, pageSize));
     }
 
 }

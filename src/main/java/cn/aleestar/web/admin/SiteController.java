@@ -19,5 +19,4 @@ public class SiteController {
         return siteService.updateInfo(site);
     }
 
-
 }

@@ -6,6 +6,7 @@ import cn.aleestar.service.impl.TagService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 
 @RequestMapping("/tag")
@@ -18,6 +19,12 @@ public class FrontTagController {
     @GetMapping("/all")
     public Response page(){
         return Response.info(ResponseEnum.OK, tagService.findAll());
+    }
+
+    @GetMapping("/page")
+    public Response page(@RequestParam(value = "pageCode", required = false, defaultValue = "1") Integer pageCode,
+                         @RequestParam(value = "pageSize", required = true) Integer pageSize){
+        return Response.info(ResponseEnum.OK, tagService.findPage(pageCode, pageSize));
     }
 
 }

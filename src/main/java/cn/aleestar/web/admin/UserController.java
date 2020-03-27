@@ -13,13 +13,6 @@ import org.springframework.web.bind.annotation.RestController;
 @RequestMapping("/admin/user")
 public class UserController {
 
-    @Autowired
-    private UserService userService;
 
-    @GetMapping("/page")
-    public Response page(@RequestParam(value = "pageCode", required = false, defaultValue = "1") Integer pageCode,
-                         @RequestParam(value = "pageSize", required = true) Integer pageSize){
-        return Response.info(ResponseEnum.OK, userService.page(pageCode, pageSize));
-    }
 
 }

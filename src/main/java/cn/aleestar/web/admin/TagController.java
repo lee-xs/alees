@@ -12,28 +12,23 @@ import org.springframework.web.bind.annotation.*;
 public class TagController {
 
     @Autowired
-    private TagService TagService;
+    private TagService tagService;
 
     @PostMapping
     public Response save(@RequestParam("name") String name){
-        return TagService.save(name);
+        return tagService.save(name);
     }
 
     @DeleteMapping
     public Response delete(@RequestBody Integer... ids){
-        return TagService.delete(ids);
+        return tagService.delete(ids);
     }
 
 
     @PutMapping
     public Response update(@RequestBody Tag tag){
-        return TagService.update(tag);
+        return tagService.update(tag);
     }
 
-    @GetMapping("/page")
-    public Response page(@RequestParam(value = "pageCode", required = false, defaultValue = "1") Integer pageCode,
-                         @RequestParam(value = "pageSize", required = true) Integer pageSize){
-        return Response.info(ResponseEnum.OK, TagService.findPage(pageCode, pageSize));
-    }
 
 }

@@ -50,6 +50,11 @@ public class Site implements Serializable {
     private String logo;
 
     /**
+     * 概况图
+     */
+    private String face;
+
+    /**
      * 关于
      */
     private String about;
