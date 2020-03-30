@@ -67,7 +67,8 @@ public class SlideService implements ISlideService {
     @Override
     @CacheEvict(value = CacheConst.SLIDE, allEntries = true, beforeInvocation = true)
     public Response update(Slide slide) {
-        if(slideMapper.findSortExists(slide.getSort())){
+        Slide oldSlide = slideMapper.selectById(slide.getId());
+        if(oldSlide.getSort() != slide.getSort() && slideMapper.findSortExists(slide.getSort())){
             return Response.info(ResponseStatus.ERR, "排序编号已存在");
         }
         return Response.info(ResponseEnum.OK, slideMapper.updateById(slide));

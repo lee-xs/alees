@@ -25,7 +25,7 @@ public class SlideController {
 
     @PutMapping
     public Response update(@RequestBody Slide slide){
-        System.err.println(slide.toString());
+        //System.err.println(slide.toString());
         return slideService.update(slide);
     }
 

@@ -27,7 +27,7 @@ public class AdminController {
         return Response.info(ResponseEnum.OK, admin);
     }
 
-    @PostMapping("/timer")
+    @GetMapping("/isLogin")
     public Response timer(){
         //当前方法为接收前台定时请求，无实际操作
         System.err.println("定时请求");
