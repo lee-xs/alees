@@ -32,6 +32,11 @@ public class LinksService implements ILinksService {
     }
 
     @Override
+    public Integer findCount() {
+        return linksMapper.findCount();
+    }
+
+    @Override
     @CacheEvict(value = CacheConst.LINKS, allEntries = true, beforeInvocation = true)
     public Response save(Links links) {
         //判断用户提交的友链信息是否有空值

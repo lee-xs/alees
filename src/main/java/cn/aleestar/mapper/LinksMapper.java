@@ -20,4 +20,7 @@ public interface LinksMapper extends BaseMapper<Links> {
 
     @Select("SELECT * FROM x_links ORDER BY created DESC")
     List<Links> findPage(Page<Links> page);
+
+    @Select("SELECT COUNT(*) FROM x_links WHERE state = 1")
+    Integer findCount();
 }

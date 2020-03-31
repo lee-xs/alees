@@ -2,6 +2,7 @@ package cn.aleestar.mapper;
 
 import cn.aleestar.entity.Log;
 import com.baomidou.mybatisplus.core.mapper.BaseMapper;
+import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
 import org.apache.ibatis.annotations.Mapper;
 import org.apache.ibatis.annotations.Select;
 
@@ -21,4 +22,7 @@ public interface LogMapper extends BaseMapper<Log> {
 
     @Select("SELECT COUNT(*) FROM x_log")
     Integer findCount();
+
+    @Select("SELECT * FROM x_log ORDER BY id DESC")
+    List<Log> findPage(Page<Log> page);
 }

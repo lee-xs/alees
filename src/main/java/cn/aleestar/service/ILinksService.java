@@ -21,4 +21,6 @@ public interface ILinksService {
     Response update(Links links);
 
     Response add(Links links);
+
+    Integer findCount();
 }

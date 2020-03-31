@@ -5,6 +5,7 @@ import cn.aleestar.intefaces.LogsRecord;
 import cn.aleestar.mapper.LogMapper;
 import cn.aleestar.service.ILogService;
 import cn.aleestar.utils.IpUtils;
+import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
@@ -70,6 +71,14 @@ public class LogService implements ILogService {
     @Override
     public Integer findCount() {
         return logMapper.findCount();
+    }
+
+    @Override
+    public Page<Log> findPage(Integer pageCode, Integer pageSize) {
+        Page<Log> page = new Page<>(pageCode, pageSize);
+        page.setRecords(logMapper.findPage(page));
+
+        return page;
     }
 
     /**

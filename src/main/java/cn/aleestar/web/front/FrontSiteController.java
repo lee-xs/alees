@@ -3,10 +3,7 @@ package cn.aleestar.web.front;
 import cn.aleestar.dto.Response;
 import cn.aleestar.entity.Site;
 import cn.aleestar.enums.ResponseEnum;
-import cn.aleestar.service.impl.ArticleService;
-import cn.aleestar.service.impl.LogService;
-import cn.aleestar.service.impl.SiteService;
-import cn.aleestar.service.impl.UserService;
+import cn.aleestar.service.impl.*;
 import com.alibaba.fastjson.JSONObject;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.GetMapping;
@@ -19,6 +16,9 @@ public class FrontSiteController {
 
     @Autowired
     private ArticleService articleService;
+
+    @Autowired
+    private LinksService linksService;
 
     @Autowired
     private LogService logService;
@@ -35,6 +35,7 @@ public class FrontSiteController {
         site.setAdmin(null);
         JSONObject o = new JSONObject();
         o.put("articleCount",  articleService.findCount());//文章总量
+        o.put("linksCount", linksService.findCount());//友链总量
         o.put("visitCount", logService.findCount());//访问总量
         o.put("userCount", userService.findCount());//访问者总量
         o.put("site", site);
