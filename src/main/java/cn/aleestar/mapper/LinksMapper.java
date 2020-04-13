@@ -15,7 +15,7 @@ public interface LinksMapper extends BaseMapper<Links> {
     @Update("UPDATE x_links SET state = #{state} WHERE id =#{id}")
     Integer updateState(Integer id, Integer state);
 
-    @Select("SELECT * FROM x_links WHERE state = 1")
+    @Select("SELECT * FROM x_links WHERE state = 1 ORDER BY sort")
     List<Links> findAll();
 
     @Select("SELECT * FROM x_links ORDER BY created DESC")
@@ -23,4 +23,7 @@ public interface LinksMapper extends BaseMapper<Links> {
 
     @Select("SELECT COUNT(*) FROM x_links WHERE state = 1")
     Integer findCount();
+
+    @Select("SELECT COUNT(1) FROM x_links WHERE sort = #{sort}")
+    boolean findSortExists(Integer sort);
 }

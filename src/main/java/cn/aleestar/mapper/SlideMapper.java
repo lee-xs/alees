@@ -13,6 +13,6 @@ public interface SlideMapper extends BaseMapper<Slide> {
     @Select("SELECT COUNT(1) FROM x_slide WHERE sort = #{sort}")
     boolean findSortExists(Integer sort);
 
-    @Select("SELECT * FROM x_slide")
+    @Select("SELECT * FROM x_slide ORDER BY sort")
     List<Slide> findSlideAll();
 }

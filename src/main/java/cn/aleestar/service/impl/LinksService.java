@@ -43,8 +43,12 @@ public class LinksService implements ILinksService {
         if(links.getName() == null
                 || links.getUrl() == null
                 || links.getLogo() == null
-                || links.getEmail() == null){
+                || links.getEmail() == null
+                || links.getSort() == null){
             return Response.info(ResponseEnum.PARAMETER_IS_NULL);
+        }
+        if(linksMapper.findSortExists(links.getSort())){
+            return Response.info(ResponseEnum.CONTENT_EXISTS);
         }
         //设置友链的状态为待审核
         links.setState(LinksStateEnum.AUDIT.getState());
@@ -108,7 +112,11 @@ public class LinksService implements ILinksService {
     }
 
     @Override
+    @CacheEvict(value = CacheConst.LINKS, allEntries = true, beforeInvocation = true)
     public Response update(Links links) {
+        if(linksMapper.findSortExists(links.getSort())){
+            return Response.info(ResponseEnum.CONTENT_EXISTS);
+        }
         linksMapper.updateById(links);
         return Response.info(ResponseEnum.OK);
     }
