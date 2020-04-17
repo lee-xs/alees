@@ -40,11 +40,11 @@ public interface ArticleMapper extends BaseMapper<Article> {
 
     /**
      * 根据分类查询文章分页
-     * @param tagId
+     * @param tagName
      * @param page
      * @return
      */
-    List<Article> findPageByTagId(Integer tagId, Page<Article> page);
+    List<Article> findPageByTag(String tagName, Page<Article> page);
 
     /**
      * 查询热门文章

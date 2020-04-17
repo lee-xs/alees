@@ -39,9 +39,14 @@ public class Article implements Serializable {
     private String cover;
 
     /**
-     * 内容-Markdown  html格式
+     * 内容-Markdown
      */
     private String content;
+
+    /**
+     * 内容-html格式
+     */
+    private String html;
 
     /**
      * 文章路径

@@ -195,7 +195,7 @@ public class ArticleService implements IArticleService {
      * @return
      */
     @Override
-    @Cacheable(value = CacheConst.ARTICLE_LIST, key = "'page_pageCode_' + #pageCode")
+    @Cacheable(value = CacheConst.ARTICLE_LIST, key = "'page_pageCode_' + #pageCode + '_pageSize_' + #pageSize")
     public Page<Article> page(Integer pageCode, Integer pageSize) {
         Page<Article> page = new Page<>(pageCode, pageSize);
         page.setRecords(articleMapper.findPageByState(ArticleStateEnum.PUBLISHED.getState(), page));
@@ -223,7 +223,7 @@ public class ArticleService implements IArticleService {
      * @return
      */
     @Override
-    @Cacheable(value = CacheConst.ARTICLE_LIST, key = "'page_category_name=' + #name + ',pageCode='+#pageCode")
+    @Cacheable(value = CacheConst.ARTICLE_LIST, key = "'page_category_name=' + #name + ',pageCode='+#pageCode+',pageSize='+#pageSize")
     public Page<Article> findPageByCategory(Integer pageCode, Integer pageSize, String name) {
         Page<Article> page = new Page<>(pageCode, pageSize);
         page.setRecords(articleMapper.findPageByCategory(name, page));
@@ -238,14 +238,14 @@ public class ArticleService implements IArticleService {
      * 根据分类id查询文章列表
      * @param pageCode
      * @param pageSize
-     * @param tagId
+     * @param tagName
      * @return
      */
     @Override
-    @Cacheable(value = CacheConst.ARTICLE_LIST, key = "'page_tag_id=' + #tagId + ',pageCode='+#pageCode")
-    public Page<Article> findPageByTagId(Integer pageCode, Integer pageSize, Integer tagId) {
+    @Cacheable(value = CacheConst.ARTICLE_LIST, key = "'page_tag_name=' + #tagName + ',pageCode='+#pageCode+',pageSize='+#pageSize")
+    public Page<Article> findPageByTag(Integer pageCode, Integer pageSize, String tagName) {
         Page<Article> page = new Page<>(pageCode, pageSize);
-        page.setRecords(articleMapper.findPageByTagId(tagId, page));
+        page.setRecords(articleMapper.findPageByTag(tagName, page));
 
         page.getRecords().forEach((article) -> {
             findCategoryTag(article);

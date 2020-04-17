@@ -8,6 +8,7 @@
         <result column="author" property="author" jdbcType="VARCHAR"/>
         <result column="cover" property="cover" jdbcType="VARCHAR"/>
         <result column="content" property="content" jdbcType="VARCHAR"/>
+        <result column="html" property="html" jdbcType="VARCHAR"/>
         <result column="url" property="url" jdbcType="VARCHAR"/>
         <result column="summary" property="summary" jdbcType="VARCHAR"/>
         <result column="state" property="state" jdbcType="INTEGER"/>
@@ -37,11 +38,11 @@
         ORDER BY a.publish_time DESC
     </select>
 
-    <select id="findPageByTagId" parameterType="java.lang.Integer" resultMap="baseResultMap">
+    <select id="findPageByTag" parameterType="java.lang.String" resultMap="baseResultMap">
         SELECT a.* FROM x_article a
         LEFT JOIN x_article_tag at ON a.id = at.article_id
         LEFT JOIN x_tag t ON at.tag_id = t.id
-        WHERE t.id = #{tagId}
+        WHERE t.name = #{tagName}
         ORDER BY a.publish_time DESC
     </select>
 

@@ -55,18 +55,18 @@ public class FrontArticleController {
      * 根据标签查询文章列表
      * @param pageCode
      * @param pageSize
-     * @param tagId
+     * @param tagName
      * @return
      */
     @GetMapping("/tag")
-    public Response findPageByTagId(
+    public Response findPageByTag(
             @RequestParam(value = "pageCode", required = false, defaultValue = "1") Integer pageCode,
             @RequestParam(value = "pageSize", required = true) Integer pageSize,
-            @RequestParam("tagId") Integer tagId){
+            @RequestParam("tagName") String tagName){
         if(CheckUtils.isNullInt(pageSize)){
             return Response.info(ResponseEnum.PARAMETER_ERROR);
         }
-        return Response.info(ResponseEnum.OK, articleService.findPageByTagId(pageCode, pageSize, tagId));
+        return Response.info(ResponseEnum.OK, articleService.findPageByTag(pageCode, pageSize, tagName));
     }
 
     @GetMapping("/hot")

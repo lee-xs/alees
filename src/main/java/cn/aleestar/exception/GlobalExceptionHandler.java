@@ -27,7 +27,7 @@ import java.net.BindException;
 
 @Slf4j
 @ResponseBody
-@ControllerAdvice
+//@ControllerAdvice
 public class GlobalExceptionHandler {
 
     /**

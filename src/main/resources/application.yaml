@@ -39,7 +39,7 @@ mybatis-plus:
   configuration:
     map-underscore-to-camel-case: true
     # mybatis plus SQL打印
-    #log-impl: org.apache.ibatis.logging.stdout.StdOutImpl
+    # log-impl: org.apache.ibatis.logging.stdout.StdOutImpl
 
 
 #七牛云相关配置

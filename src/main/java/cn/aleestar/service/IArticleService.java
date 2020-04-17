@@ -76,10 +76,10 @@ public interface IArticleService {
      * 根据标签id查询文章列表
      * @param pageCode
      * @param pageSize
-     * @param tagId
+     * @param tagName
      * @return
      */
-    Page<Article> findPageByTagId(Integer pageCode, Integer pageSize, Integer tagId);
+    Page<Article> findPageByTag(Integer pageCode, Integer pageSize, String tagName);
 
     /**
      * 查询热门文章
