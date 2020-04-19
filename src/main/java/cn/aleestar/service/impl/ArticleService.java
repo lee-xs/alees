@@ -277,10 +277,13 @@ public class ArticleService implements IArticleService {
         List<Article> articleList = articleMapper.findAll();
         List<Article> result = new ArrayList<>();
 
-        for(int i = 0; i < 5; i++){
-            int index = (int)Math.floor(Math.random()*articleList.size());
-            result.add(articleList.get(index));
-            articleList.remove(index);
+        if(articleList.size() > 0){
+            int len = articleList.size() >= 5? 5 : articleList.size();
+            for(int i = 0; i < len; i++){
+                int index = (int)Math.floor(Math.random()*articleList.size());
+                result.add(articleList.get(index));
+                articleList.remove(index);
+            }
         }
         result.forEach((article) -> {
             findCategoryTag(article);
