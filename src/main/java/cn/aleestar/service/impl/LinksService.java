@@ -27,6 +27,7 @@ public class LinksService implements ILinksService {
 
 
     @Override
+    @CacheEvict(value = CacheConst.LINKS, allEntries = true, beforeInvocation = true)
     public Response add(Links links) {
         return Response.info(ResponseEnum.OK, linksMapper.insert(links));
     }
@@ -43,8 +44,7 @@ public class LinksService implements ILinksService {
         if(links.getName() == null
                 || links.getUrl() == null
                 || links.getLogo() == null
-                || links.getEmail() == null
-                || links.getSort() == null){
+                || links.getEmail() == null){
             return Response.info(ResponseEnum.PARAMETER_IS_NULL);
         }
         if(linksMapper.findSortExists(links.getSort())){
