@@ -1,6 +1,5 @@
 package cn.aleestar.utils;
 
-import cn.aleestar.entity.Admin;
 import com.auth0.jwt.JWT;
 import com.auth0.jwt.JWTVerifier;
 import com.auth0.jwt.algorithms.Algorithm;
@@ -8,9 +7,6 @@ import com.auth0.jwt.exceptions.JWTVerificationException;
 import com.auth0.jwt.interfaces.DecodedJWT;
 import lombok.extern.slf4j.Slf4j;
 
-import java.io.UnsupportedEncodingException;
-import java.util.Base64;
-import java.util.Calendar;
 import java.util.Date;
 
 /**
@@ -25,7 +21,7 @@ public class JwtUtils {
     private static final String SECRET = "token-secret";
 
     /**
-     * Token有效时长 单位 ms
+     * Token有效时长 单位 ms 设置5分钟
      */
     private static final long MAXAGE = 1000 * 60 * 5;
 
