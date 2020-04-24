@@ -43,9 +43,6 @@ public class ArticleService implements IArticleService {
     private LogService logService;
 
     @Autowired
-    private CacheService cacheService;
-
-    @Autowired
     private RedisUtils redisUtils;
 
     /**
@@ -58,7 +55,7 @@ public class ArticleService implements IArticleService {
     @CacheEvict(value = {CacheConst.ARTICLE_NAME, CacheConst.ARTICLE_LIST}, allEntries = true, beforeInvocation = true)
     public Response save(Article article) {
         //过滤MD格式文章内容 - 设置摘要
-        String summary = HtmlTagFiltrationUtils.filterHtmlTag(article.getContent());
+        String summary = HtmlTagFiltrationUtils.filterHtmlTag(article.getHtml());
         StringBuffer sb = new StringBuffer(summary);
         article.setSummary(sb.substring(0, 100));
         Date now = new Date();
@@ -119,10 +116,10 @@ public class ArticleService implements IArticleService {
         findCategoryTag(oldArticle);
 
         //过滤MD格式文章内容 - 设置摘要
-        String summary = HtmlTagFiltrationUtils.filterHtmlTag(article.getContent());
+        String summary = HtmlTagFiltrationUtils.filterHtmlTag(article.getHtml());
         StringBuffer sb = new StringBuffer(summary);
         Date now = new Date();
-        article.setSummary(sb.substring(0, 80));
+        article.setSummary(sb.substring(0, sb.length() > 80? 80:sb.length()));
         article.setEditTime(now);
         if(article.getState() == ArticleStateEnum.PUBLISHED.getState()){
             article.setPublishTime(now);
@@ -179,7 +176,8 @@ public class ArticleService implements IArticleService {
     @Override
     @Transactional
     public Article findArticle(Integer id) {
-        Article article = cacheService.findById(id);
+        Article article = articleMapper.selectById(id);
+        findCategoryTag(article);
         //增加访问量
         addViews(article.getId(), article.getTitle());
 

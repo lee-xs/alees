@@ -34,10 +34,10 @@ public class AdminRealm extends AuthorizingRealm {
      */
     @Override
     protected AuthenticationInfo doGetAuthenticationInfo(AuthenticationToken token) throws AuthenticationException {
-        log.debug("AuthorizingRealm[正在进行身份认证]");
+        System.err.println("AuthorizingRealm[正在进行身份认证]");
 
         String username = (String)token.getPrincipal();
-
+        System.err.println(adminService == null);
         if(username == "" || username == null){
             return null;
         }

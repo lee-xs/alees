@@ -26,4 +26,7 @@ public interface LinksMapper extends BaseMapper<Links> {
 
     @Select("SELECT COUNT(1) FROM x_links WHERE sort = #{sort}")
     boolean findSortExists(Integer sort);
+
+    @Select("SELECT MAX(sort) FROM x_links")
+    Integer findSortMax();
 }

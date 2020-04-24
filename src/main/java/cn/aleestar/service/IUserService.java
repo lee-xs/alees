@@ -15,4 +15,5 @@ public interface IUserService {
 
     Page<User> page(Integer pageCode, Integer pageSize);
 
+    User findById(Integer userId);
 }

@@ -30,6 +30,10 @@ spring:
         max-wait: -1
         # 连接池中的最小空闲连接
         min-idle: 0
+#  data:
+#    elasticsearch:
+#      cluster-name: elasticsearch
+#      cluster-nodes: 127.0.0.1:9300
 
 
 mybatis-plus:

@@ -39,4 +39,9 @@ public class UserService implements IUserService {
         page.setRecords(userMapper.findPage(page));
         return page;
     }
+
+    @Override
+    public User findById(Integer userId) {
+        return userMapper.selectById(userId);
+    }
 }

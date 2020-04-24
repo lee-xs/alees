@@ -34,7 +34,7 @@
         SELECT a.* FROM x_article a
         LEFT JOIN x_article_category ac ON a.id = ac.article_id
         LEFT JOIN x_category c ON ac.category_id = c.id
-        WHERE c.name = #{name}
+        WHERE c.name = #{name} AND a.state = 1
         ORDER BY a.publish_time DESC
     </select>
 
@@ -42,7 +42,7 @@
         SELECT a.* FROM x_article a
         LEFT JOIN x_article_tag at ON a.id = at.article_id
         LEFT JOIN x_tag t ON at.tag_id = t.id
-        WHERE t.name = #{tagName}
+        WHERE t.name = #{tagName} AND a.state = 1
         ORDER BY a.publish_time DESC
     </select>
 

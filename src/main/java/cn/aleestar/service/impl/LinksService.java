@@ -53,7 +53,8 @@ public class LinksService implements ILinksService {
         //设置友链的状态为待审核
         links.setState(LinksStateEnum.AUDIT.getState());
         links.setCreated(new Date());
-        return Response.info(ResponseEnum.OK, linksMapper.insert(links));
+        links.setSort(linksMapper.findSortMax() + 1);
+        return Response.info(ResponseEnum.CHECK_PENDING, linksMapper.insert(links));
     }
 
     /**

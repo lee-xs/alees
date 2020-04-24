@@ -20,9 +20,10 @@ public class Log {
     private Integer id;
 
     /**
-     * 用户
+     * 用户Id
      */
     private Integer userId;
+
 
     /**
      * 访问类型
@@ -41,6 +42,9 @@ public class Log {
     @JsonFormat(pattern = "yyyy-MM-dd HH:mm:ss", timezone = "GMT+8")
     private Date time;
 
+    /**
+     * 用户数据
+     */
     @TableField(exist = false)
     private User user;
 

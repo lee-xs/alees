@@ -78,6 +78,9 @@ public class LogService implements ILogService {
         Page<Log> page = new Page<>(pageCode, pageSize);
         page.setRecords(logMapper.findPage(page));
 
+        page.getRecords().forEach((log) -> {
+            log.setUser(userService.findById(log.getUserId()));
+        });
         return page;
     }
 

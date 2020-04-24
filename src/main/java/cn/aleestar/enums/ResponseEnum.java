@@ -21,7 +21,8 @@ public enum ResponseEnum {
     DELETE_OK(ResponseStatus.OK, "删除成功！"),
     DELETE_ERR(ResponseStatus.ERR, "删除失败！"),
     LIKE_OK(ResponseStatus.OK, "点赞成功！"),
-    LIKE_ERR(ResponseStatus.ERR, "不能重复点赞");
+    LIKE_ERR(ResponseStatus.ERR, "不能重复点赞"),
+    CHECK_PENDING(ResponseStatus.OK, "申请成功，待审核！");
 
 
     private Integer code;

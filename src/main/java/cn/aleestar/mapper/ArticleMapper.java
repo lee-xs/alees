@@ -27,7 +27,7 @@ public interface ArticleMapper extends BaseMapper<Article> {
 
     List<Article> findPageByState(Integer state, Page<Article> page);
 
-    @Select("SELECT COUNT(*) FROM x_article")
+    @Select("SELECT COUNT(*) FROM x_article WHERE state = 1")
     Integer findCount();
 
     /**
@@ -50,14 +50,14 @@ public interface ArticleMapper extends BaseMapper<Article> {
      * 查询热门文章
      * @return
      */
-    @Select("SELECT * FROM x_article a ORDER BY views DESC,likes DESC,comments DESC LIMIT 5")
+    @Select("SELECT * FROM x_article WHERE state = 1 ORDER BY views DESC,likes DESC,comments DESC LIMIT 5")
     List<Article> findHot();
 
     /**
      * 查询所有文章
      * @return
      */
-    @Select("SELECT * FROM x_article")
+    @Select("SELECT * FROM x_article WHERE state = 1")
     List<Article> findAll();
 
     /**

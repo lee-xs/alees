@@ -1,20 +1,26 @@
 package cn.aleestar.config;
 
+import cn.aleestar.filter.JwtFilter;
 import cn.aleestar.filter.MyShiroFilter;
 import cn.aleestar.realm.AdminRealm;
+import cn.aleestar.realm.JwtRealm;
 import lombok.extern.slf4j.Slf4j;
 import org.apache.shiro.authc.credential.HashedCredentialsMatcher;
 import org.apache.shiro.codec.Base64;
+import org.apache.shiro.mgt.DefaultSessionStorageEvaluator;
+import org.apache.shiro.mgt.DefaultSubjectDAO;
 import org.apache.shiro.realm.Realm;
 import org.apache.shiro.spring.web.ShiroFilterFactoryBean;
 import org.apache.shiro.web.mgt.CookieRememberMeManager;
 import org.apache.shiro.web.mgt.DefaultWebSecurityManager;
+import org.apache.shiro.web.servlet.ShiroFilter;
 import org.apache.shiro.web.servlet.SimpleCookie;
 import org.springframework.beans.factory.annotation.Qualifier;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 
 import javax.servlet.Filter;
+import java.util.HashMap;
 import java.util.LinkedHashMap;
 import java.util.Map;
 
@@ -31,13 +37,16 @@ public class ShiroConfig {
     public ShiroFilterFactoryBean shiroFilterFactoryBean(@Qualifier("securityManager") DefaultWebSecurityManager securityManager){
         log.debug("加载ShiroConfig-----[shiroFilterFactoryBean]");
         ShiroFilterFactoryBean shiroFilterFactoryBean = new ShiroFilterFactoryBean();
-        //设置安全管理器 SecurityManager
-        shiroFilterFactoryBean.setSecurityManager(securityManager);
+
 
         //设置自定义filter返回数据
-        Map<String, Filter> filters = shiroFilterFactoryBean.getFilters();
-        filters.put("authc", new MyShiroFilter());
+        //Map<String, Filter> filters = shiroFilterFactoryBean.getFilters();
+         Map<String, Filter> filters = new LinkedHashMap<>();
+        filters.put("jwt", new JwtFilter());
         shiroFilterFactoryBean.setFilters(filters);
+
+        //设置安全管理器 SecurityManager
+        shiroFilterFactoryBean.setSecurityManager(securityManager);
 
         //设置登陆页面
         //shiroFilterFactoryBean.setLoginUrl("/login");
@@ -61,7 +70,7 @@ public class ShiroConfig {
         //filterChainDefinitionMap.put("/admin/login","anon");
         //filterChainDefinitionMap.put("/admin/image/**","anon");
         //认证访问
-        filterChainDefinitionMap.put("/admin/**","authc");
+        filterChainDefinitionMap.put("/admin/**","jwt");
 
         shiroFilterFactoryBean.setFilterChainDefinitionMap(filterChainDefinitionMap);
         return shiroFilterFactoryBean;
@@ -73,75 +82,55 @@ public class ShiroConfig {
      */
     @Bean(name = "securityManager")
     public DefaultWebSecurityManager securityManager(){
-        log.debug("加载ShiroConfig-----[securityManager]");
         DefaultWebSecurityManager securityManager = new DefaultWebSecurityManager();
         //关联Realm
-        securityManager.setRealm(adminRealm(hashedCredentialsMatcher()));
+        //securityManager.setRealm(adminRealm(hashedCredentialsMatcher()));
+        securityManager.setRealm(jwtRealm());
         //注入记住我管理器
-        securityManager.setRememberMeManager(rememberMeManager());
+        //securityManager.setRememberMeManager(rememberMeManager());
+
+
+        /**
+         * 关闭shiro自带的session
+         */
+        DefaultSubjectDAO subjectDAO = new DefaultSubjectDAO();
+        DefaultSessionStorageEvaluator defaultSessionStorageEvaluator = new DefaultSessionStorageEvaluator();
+        defaultSessionStorageEvaluator.setSessionStorageEnabled(false);
+        subjectDAO.setSessionStorageEvaluator(defaultSessionStorageEvaluator);
+        securityManager.setSubjectDAO(subjectDAO);
         return securityManager;
     }
 
+
+    @Bean
+    public Realm jwtRealm(){
+        JwtRealm jwtRealm = new JwtRealm();
+        return jwtRealm;
+    }
+
+
     /**
      * 设置realm处理方式
-     * @param hashedCredentialsMatcher
      * @return
      */
-    @Bean(name = "adminRealm")
-    public Realm adminRealm(HashedCredentialsMatcher hashedCredentialsMatcher){
-        log.debug("加载ShiroConfig-----[adminRealm]");
-        AdminRealm adminRealm = new AdminRealm();
-        adminRealm.setCredentialsMatcher(hashedCredentialsMatcher);
-        return adminRealm;
-    }
+//    @Bean
+//    public Realm adminRealm(){
+//        AdminRealm adminRealm = new AdminRealm();
+//        adminRealm.setCredentialsMatcher(hashedCredentialsMatcher());
+//        return adminRealm;
+//    }
 
     /**
      * 密码加密
      * @return
      */
-    @Bean
-    public HashedCredentialsMatcher hashedCredentialsMatcher(){
-        log.debug("加载ShiroConfig-----[hashedCredentialsMatcher]");
-        HashedCredentialsMatcher matcher = new HashedCredentialsMatcher();
-        matcher.setHashAlgorithmName("MD5");
-        matcher.setHashIterations(10);
-        return matcher;
-    }
+//    @Bean
+//    public HashedCredentialsMatcher hashedCredentialsMatcher(){
+//        HashedCredentialsMatcher matcher = new HashedCredentialsMatcher();
+//        matcher.setHashAlgorithmName("MD5");
+//        matcher.setHashIterations(10);
+//        return matcher;
+//    }
 
-    /**
-     * 设置cookie的规则
-     * @return
-     */
-    @Bean
-    public SimpleCookie rememberMeCookie(){
-        log.debug("加载ShiroConfig-----[rememberMeCookie]");
-        SimpleCookie simpleCookie = new SimpleCookie("rememberMe");
-        //记住我cookie生效时间30天 ,单位秒;
-        simpleCookie.setMaxAge(2592000);
-        //设置只允许http提交cookie
-        simpleCookie.setHttpOnly(true);
-        return simpleCookie;
-    }
-
-    /**
-     * cookie管理对象;
-     * @return
-     */
-    @Bean
-    public CookieRememberMeManager rememberMeManager(){
-        log.debug("加载ShiroConfig-----[rememberMeManager]");
-        CookieRememberMeManager cookieRememberMeManager = new CookieRememberMeManager();
-        cookieRememberMeManager.setCookie(rememberMeCookie());
-        //rememberMe Cookie加密的密匙 建议每个项目都不一样 默认AEC算法 密匙长度(128 256 512)位
-        cookieRememberMeManager.setCipherKey(Base64.decode("4AvVhmFLUs0KTA3Kprsdag=="));
-        return cookieRememberMeManager;
-    }
-
-    /*@Bean
-    public EhCacheManager ehCacheManager(){
-        EhCacheManager ehCacheManager = new EhCacheManager();
-        ehCacheManager.setCacheManagerConfigFile("classpath:config/ehcache-shiro.xml");
-        return ehCacheManager;
-    }*/
 
 }

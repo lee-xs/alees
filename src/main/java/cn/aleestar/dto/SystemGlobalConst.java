@@ -17,6 +17,11 @@ public class SystemGlobalConst {
 //     */
 //    public static String oploadMode = SystemGlobalConst.QINIU;
 
+    /**
+     * 加密的字符串,相当于签名
+     */
+    public static final String SINGNATURE_TOKEN = "token";
+
 
 
 }
