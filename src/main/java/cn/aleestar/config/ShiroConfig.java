@@ -103,30 +103,5 @@ public class ShiroConfig {
         JwtRealm jwtRealm = new JwtRealm();
         return jwtRealm;
     }
-
-
-    /**
-     * 设置realm处理方式
-     * @return
-     */
-//    @Bean
-//    public Realm adminRealm(){
-//        AdminRealm adminRealm = new AdminRealm();
-//        adminRealm.setCredentialsMatcher(hashedCredentialsMatcher());
-//        return adminRealm;
-//    }
-
-    /**
-     * 密码加密
-     * @return
-     */
-//    @Bean
-//    public HashedCredentialsMatcher hashedCredentialsMatcher(){
-//        HashedCredentialsMatcher matcher = new HashedCredentialsMatcher();
-//        matcher.setHashAlgorithmName("MD5");
-//        matcher.setHashIterations(10);
-//        return matcher;
-//    }
-
-
+    
 }
