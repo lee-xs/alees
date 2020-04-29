@@ -33,21 +33,3 @@ public class MyShiroFilter extends UserFilter {
 
 
 }
-
-class AuthFilter extends FormAuthenticationFilter {
-
-
-    @Override
-    protected boolean onAccessDenied(ServletRequest request, ServletResponse response) throws Exception {
-
-        return false;
-    }
-
-    @Override
-    protected boolean isAccessAllowed(ServletRequest request, ServletResponse response, Object mappedValue) {
-
-
-        return false;
-    }
-
-}
