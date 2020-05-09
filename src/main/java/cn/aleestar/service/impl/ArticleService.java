@@ -43,6 +43,9 @@ public class ArticleService implements IArticleService {
     private LogService logService;
 
     @Autowired
+    private RecordService recordService;
+
+    @Autowired
     private RedisUtils redisUtils;
 
     /**
@@ -145,17 +148,24 @@ public class ArticleService implements IArticleService {
 
     /**
      * 增加喜欢量
-     * @param id
+     * @param articleId
+     * @param userId
      * @return
      */
     @Override
-    public Response addLikes(Integer id) {
-        Log log = logService.findByUserIdAndLike();
-        if(log == null){
-            articleMapper.addLikes(id);
-            return Response.info(ResponseEnum.LIKE_OK);
+    public Response addLikes(Integer articleId, Integer userId) {
+//        Log log = logService.findByUserIdAndLike();
+//        if(log == null){
+//            articleMapper.addLikes(id);
+//            return Response.info(ResponseEnum.LIKE_OK);
+//        }
+//        return Response.info(ResponseEnum.LIKE_ERR);
+
+        if(recordService.findPraised(articleId, userId)){
+            return Response.info(ResponseEnum.LIKE_ERR);
         }
-        return Response.info(ResponseEnum.LIKE_ERR);
+        recordService.updatePraised(articleId, userId);
+        return Response.info(ResponseEnum.LIKE_OK);
     }
 
     /**
@@ -170,16 +180,27 @@ public class ArticleService implements IArticleService {
 
     /**
      * 查询文章详情
-     * @param id
+     * @param articleId
+     * @param userId
      * @return
      */
     @Override
     @Transactional
-    public Article findArticle(Integer id) {
-        Article article = articleMapper.selectById(id);
+    public Article findArticle(Integer articleId, Integer userId) {
+        Article article = articleMapper.selectById(articleId);
         findCategoryTag(article);
         //增加访问量
         addViews(article.getId(), article.getTitle());
+
+        /**
+         * 增加查看记录
+         */
+        if(!recordService.findExist(articleId, userId)){
+            Record record = new Record();
+            record.setUserId(userId);
+            record.setArticleId(articleId);
+            recordService.add(record);
+        }
 
         //记录查看文章日志记录
         logService.saveOrUpdate(LogsRecord.ARTICLE, article.getTitle());

@@ -32,9 +32,10 @@ public interface IArticleService {
 
     /**
      * 更新喜欢量
-     * @param id
+     * @param articleId
+     * @param userId
      */
-    Response addLikes(Integer id);
+    Response addLikes(Integer articleId, Integer userId);
 
     /**
      * 更新评论量
@@ -44,10 +45,11 @@ public interface IArticleService {
 
     /**
      * 查询文章详情
-     * @param id
+     * @param articleId
+     * @param userId
      * @return
      */
-    Article findArticle(Integer id);
+    Article findArticle(Integer articleId, Integer userId);
 
     /**
      * 分页查询文章数据

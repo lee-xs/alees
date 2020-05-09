@@ -1,11 +1,16 @@
 package cn.aleestar.web.front;
 
 import cn.aleestar.dto.Response;
+import cn.aleestar.entity.User;
 import cn.aleestar.enums.ResponseEnum;
 import cn.aleestar.service.impl.ArticleService;
+import cn.aleestar.service.impl.UserService;
 import cn.aleestar.utils.CheckUtils;
+import cn.aleestar.utils.IpUtils;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.*;
+
+import javax.servlet.http.HttpServletRequest;
 
 @RestController
 @RequestMapping("/article")
@@ -13,6 +18,9 @@ public class FrontArticleController {
 
     @Autowired
     private ArticleService articleService;
+
+    @Autowired
+    private UserService userService;
 
     @GetMapping("/page")
     public Response page(@RequestParam("pageCode") Integer pageCode,
@@ -24,14 +32,24 @@ public class FrontArticleController {
     }
 
     @GetMapping("/{id}")
-    public Response findById(@PathVariable Integer id){
-        return Response.info(ResponseEnum.OK, articleService.findArticle(id));
+    public Response findById(@PathVariable Integer id, HttpServletRequest request){
+        String ip = IpUtils.getIpAddress(request);
+        User user = userService.findByIp(ip);
+        return Response.info(ResponseEnum.OK, articleService.findArticle(id, user.getId()));
     }
 
-    @PostMapping("/{id}")
-    public Response addLikes(@PathVariable Integer id){
-        return articleService.addLikes(id);
+    @GetMapping("/likes/{id}")
+    public Response addLikes(@PathVariable Integer id, HttpServletRequest request){
+        String ip = IpUtils.getIpAddress(request);
+        User user = userService.findByIp(ip);
+        return Response.info(ResponseEnum.OK, articleService.addLikes(id, user.getId()));
     }
+
+
+//    @PostMapping("/{id}")
+//    public Response addLikes(@PathVariable Integer id){
+//        return articleService.addLikes(id);
+//    }
 
     /**
      * 根据分类查询文章列表
