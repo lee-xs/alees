@@ -18,4 +18,10 @@ public interface RecordMapper extends BaseMapper<Record> {
 
     @Update("UPDATE x_record SET praised = 1 WHERE article_id = #{articleId} AND user_id = #{userId}")
     void updatePraised(@Param("articleId") Integer articleId, @Param("userId") Integer userId);
+
+    @Select("SELECT COUNT(id) FROM x_record WHERE praised = 1 AND article_id = #{articleId}")
+    Integer findPraisedCount(Integer articleId);
+
+    @Select("SELECT COUNT(id) FROM x_record")
+    Integer findCount();
 }

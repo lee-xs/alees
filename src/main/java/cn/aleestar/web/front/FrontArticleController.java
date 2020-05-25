@@ -38,12 +38,18 @@ public class FrontArticleController {
         return Response.info(ResponseEnum.OK, articleService.findArticle(id, user.getId()));
     }
 
-    @GetMapping("/likes/{id}")
+    @PostMapping("/likes/{id}")
     public Response addLikes(@PathVariable Integer id, HttpServletRequest request){
         String ip = IpUtils.getIpAddress(request);
         User user = userService.findByIp(ip);
-        return Response.info(ResponseEnum.OK, articleService.addLikes(id, user.getId()));
+        return articleService.addLikes(id, user.getId());
     }
+
+    @GetMapping("/likes/{id}")
+    public Response findLikesCount(@PathVariable Integer id){
+        return articleService.findLikesCount(id);
+    }
+
 
 
 //    @PostMapping("/{id}")

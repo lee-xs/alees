@@ -24,6 +24,9 @@ public class FrontSiteController {
     private LogService logService;
 
     @Autowired
+    private RecordService recordService;
+
+    @Autowired
     private UserService userService;
 
     @Autowired
@@ -36,7 +39,7 @@ public class FrontSiteController {
         JSONObject o = new JSONObject();
         o.put("articleCount",  articleService.findCount());//文章总量
         o.put("linksCount", linksService.findCount());//友链总量
-        o.put("visitCount", logService.findCount());//访问总量
+        o.put("visitCount", recordService.findCount());//访问总量
         o.put("userCount", userService.findCount());//访问者总量
         o.put("site", site);
         return Response.info(ResponseEnum.OK, o);

@@ -14,7 +14,7 @@ public class RecordService implements IRecordService {
 
     @Override
     public boolean findExist(Integer articleId, Integer userId) {
-        return recordMapper.findExist(userId, articleId) == 1;
+        return recordMapper.findExist(articleId, userId) >= 1;
     }
 
     @Override
@@ -30,6 +30,16 @@ public class RecordService implements IRecordService {
     @Override
     public void updatePraised(Integer articleId, Integer userId) {
         recordMapper.updatePraised(articleId, userId);
+    }
+
+    @Override
+    public Integer findPraisedCount(Integer id) {
+        return recordMapper.findPraisedCount(id);
+    }
+
+    @Override
+    public Integer findCount() {
+        return recordMapper.findCount();
     }
 
 }

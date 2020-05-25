@@ -1,6 +1,7 @@
 package cn.aleestar.service;
 
 import cn.aleestar.entity.Record;
+import cn.aleestar.enums.ResponseEnum;
 
 public interface IRecordService {
 
@@ -33,4 +34,15 @@ public interface IRecordService {
      */
     void updatePraised(Integer articleId, Integer userId);
 
+    /**
+     * 查询文章查看总量
+     * @return
+     */
+    Integer findPraisedCount(Integer id);
+
+    /**
+     * 查询文章访问总量
+     * @return
+     */
+    Integer findCount();
 }

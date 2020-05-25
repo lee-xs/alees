@@ -123,4 +123,11 @@ public interface IArticleService {
      * @return
      */
     Response moveRecycle(Integer id);
+
+    /**
+     * 查询文章喜欢总数
+     * @param id
+     * @return
+     */
+    Response findLikesCount(Integer id);
 }

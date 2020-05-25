@@ -356,6 +356,11 @@ public class ArticleService implements IArticleService {
         return Response.info(ResponseEnum.OK);
     }
 
+    @Override
+    public Response findLikesCount(Integer id) {
+        return Response.info(ResponseEnum.OK, recordService.findPraisedCount(id));
+    }
+
 
     /**
      * 更新查看量
