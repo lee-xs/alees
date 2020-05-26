@@ -7,6 +7,7 @@ import cn.aleestar.entity.Site;
 import cn.aleestar.enums.ResponseEnum;
 import cn.aleestar.mapper.SiteMapper;
 import cn.aleestar.service.ISiteService;
+import com.alibaba.fastjson.JSONObject;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.cache.annotation.CacheEvict;
 import org.springframework.cache.annotation.Cacheable;
@@ -30,16 +31,20 @@ public class SiteService implements ISiteService {
      */
     @Override
     @Cacheable(value = CacheConst.SITE)
-    public Site siteInfo() {
+    public JSONObject siteInfo() {
         Site site = new Site();
         site = siteMapper.selectById(site.getId());
-
         site.setArticles(articleService.findCount());
+
         Admin admin = adminService.findOne();
         admin.setSalt(null);
         admin.setPassword(null);
-        site.setAdmin(admin);
-        return site;
+
+
+        JSONObject o = new JSONObject();
+        o.put("site", site);
+        o.put("admin", admin);
+        return o;
     }
 
     /**
@@ -51,7 +56,6 @@ public class SiteService implements ISiteService {
     @CacheEvict(value = CacheConst.SITE, allEntries = true, beforeInvocation = true)
     public Response updateInfo(Site site) {
         if(siteMapper.updateById(site) == 1){
-            adminService.update(site.getAdmin());//修改博主管理信息
             return Response.info(ResponseEnum.OK);
         }
         return Response.info(ResponseEnum.ERR);
