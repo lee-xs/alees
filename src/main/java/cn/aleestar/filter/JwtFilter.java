@@ -45,21 +45,21 @@ public class JwtFilter extends BasicHttpAuthenticationFilter {
     /**
      * 执行登陆操作
      */
-    @Override
-    protected boolean executeLogin(ServletRequest request, ServletResponse response) {
-        HttpServletRequest req = (HttpServletRequest) request;
-        String token = req.getHeader("token");
-        JwtToken jwtToken = new JwtToken(token);
-        // 提交给realm进行登入，如果错误它会抛出异常并被捕获
-
-        try{
-            getSubject(request, response).login(jwtToken);
-        }catch (Exception e){
-            return false;
-        }
-        // 如果没有抛出异常则代表登入成功，返回true
-        return true;
-    }
+//    @Override
+//    protected boolean executeLogin(ServletRequest request, ServletResponse response) {
+//        HttpServletRequest req = (HttpServletRequest) request;
+//        String token = req.getHeader("token");
+//        JwtToken jwtToken = new JwtToken(token);
+//        // 提交给realm进行登入，如果错误它会抛出异常并被捕获
+//
+//        try{
+//            getSubject(request, response).login(jwtToken);
+//        }catch (Exception e){
+//            return false;
+//        }
+//        // 如果没有抛出异常则代表登入成功，返回true
+//        return true;
+//    }
 
     /**
      * 对跨域提供支持
