@@ -115,7 +115,7 @@ public class LinksService implements ILinksService {
     @Override
     @CacheEvict(value = CacheConst.LINKS, allEntries = true, beforeInvocation = true)
     public Response update(Links links) {
-        if(linksMapper.findSortExists(links.getSort())){
+        if(linksMapper.selectById(links.getId()).getSort() != links.getSort() && linksMapper.findSortExists(links.getSort())){
             return Response.info(ResponseEnum.CONTENT_EXISTS);
         }
         linksMapper.updateById(links);
