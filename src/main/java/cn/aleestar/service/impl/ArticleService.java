@@ -112,7 +112,7 @@ public class ArticleService implements IArticleService {
      */
     @Override
     @Transactional
-    @CacheEvict(value = {CacheConst.ARTICLE_NAME, CacheConst.ARTICLE_LIST, CacheConst.LINKS, CacheConst.CATEGORY}, allEntries = true, beforeInvocation = true)
+    @CacheEvict(value = {CacheConst.ARTICLE_NAME, CacheConst.ARTICLE_LIST, CacheConst.LINKS}, allEntries = true, beforeInvocation = true)
     public Response update(Article article) {
         Integer articleId = article.getId();
         Article oldArticle = articleMapper.selectById(articleId);
