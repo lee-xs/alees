@@ -97,4 +97,21 @@ public interface ArticleMapper extends BaseMapper<Article> {
      */
     @Update("UPDATE x_article SET state = 0 WHERE id = #{id}")
     void moveRecycle(Integer id);
+
+    /**
+     * 查询文章的上一篇文章
+     * @param articleId
+     * @return
+     */
+    @Select("SELECT id, title, publish_time FROM x_article WHERE state = 1 AND id < #{articleId} ORDER BY id DESC limit 1")
+    Article findPrevious(Integer articleId);
+
+    /**
+     * 查询当前文章的下一篇文章
+     * @param articleId
+     * @return
+     */
+    @Select("SELECT id, title, publish_time FROM x_article WHERE state = 1 AND id > #{articleId} ORDER BY id limit 1")
+    Article findNext(Integer articleId);
+
 }

@@ -6,6 +6,7 @@ import com.alibaba.fastjson.JSONObject;
 import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
 
 import java.util.List;
+import java.util.Map;
 
 public interface IArticleService {
 
@@ -49,7 +50,7 @@ public interface IArticleService {
      * @param userId
      * @return
      */
-    Article findArticle(Integer articleId, Integer userId);
+    Response findArticle(Integer articleId, Integer userId);
 
     /**
      * 分页查询文章数据

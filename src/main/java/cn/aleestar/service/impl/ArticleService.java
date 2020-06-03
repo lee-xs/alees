@@ -2,6 +2,7 @@ package cn.aleestar.service.impl;
 
 import cn.aleestar.dto.CacheConst;
 import cn.aleestar.dto.Response;
+import cn.aleestar.dto.ResponseStatus;
 import cn.aleestar.entity.*;
 import cn.aleestar.enums.ArticleStateEnum;
 import cn.aleestar.enums.ResponseEnum;
@@ -186,9 +187,16 @@ public class ArticleService implements IArticleService {
      */
     @Override
     @Transactional
-    public Article findArticle(Integer articleId, Integer userId) {
+    public Response findArticle(Integer articleId, Integer userId) {
+        Map<String, Article> map = new HashMap<>();
         Article article = articleMapper.selectById(articleId);
+        if(article == null){
+            return Response.info(ResponseEnum.CONTENT_NOT_EXISTS);
+        }
         findCategoryTag(article);
+        map.put("article", article);
+        map.put("previous", articleMapper.findPrevious(articleId));
+        map.put("next", articleMapper.findNext(articleId));
         //增加访问量
         addViews(article.getId(), article.getTitle());
 
@@ -204,7 +212,7 @@ public class ArticleService implements IArticleService {
 
         //记录查看文章日志记录
         logService.saveOrUpdate(LogsRecord.ARTICLE, article.getTitle());
-        return article;
+        return Response.info(ResponseStatus.OK, map);
     }
 
     /**

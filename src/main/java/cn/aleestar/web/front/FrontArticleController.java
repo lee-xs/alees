@@ -35,7 +35,7 @@ public class FrontArticleController {
     public Response findById(@PathVariable Integer id, HttpServletRequest request){
         String ip = IpUtils.getIpAddress(request);
         User user = userService.findByIp(ip);
-        return Response.info(ResponseEnum.OK, articleService.findArticle(id, user.getId()));
+        return articleService.findArticle(id, user.getId());
     }
 
     @PostMapping("/likes/{id}")
