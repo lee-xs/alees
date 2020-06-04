@@ -50,7 +50,7 @@ public class AdminController {
      */
     @PostMapping("/baidu")
     public Response baiduInclude(@RequestParam("url") String url){
-        String apiUrl = "http://data.zz.baidu.com/urls?site=https://www.aleestar.cn&token=YgVsZua4ofRrZcz1";
+        String apiUrl = "http://data.zz.baidu.com/urls?site=https://www.aleestar.cn&token=oT58KgQL6TlvmQC0";
         HttpHeaders headers = new HttpHeaders();
         headers.add("Host", "data.zz.baidu.com");
         headers.add("User-Agent", "curl/7.12.1");
