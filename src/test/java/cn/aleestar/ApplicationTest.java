@@ -32,7 +32,7 @@ public class ApplicationTest {
 
     @Test
     public void baiduInclude(){
-        String apiUrl = "http://data.zz.baidu.com/urls?site=https://www.aleestar.cn&token=YgVsZua4ofRrZcz1";
+        String apiUrl = "http://data.zz.baidu.com/urls?site=https://www.aleestar.cn&token=oT58KgQL6TlvmQC0";
         List<String> urlList = new ArrayList<>();
         urlList.add("https://www.aleestar.cn/100.html");
         urlList.add("https://www.aleestar.cn/99.html");
