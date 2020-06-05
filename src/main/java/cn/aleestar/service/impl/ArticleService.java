@@ -169,6 +169,11 @@ public class ArticleService implements IArticleService {
         //更新喜欢字段为1
         recordService.updatePraised(articleId, userId);
 
+        //增加访问量
+        articleMapper.addLikes(articleId);
+        //清除文章缓存 文章列表缓存
+        redisUtils.delete("article*");
+
         //记录点赞日志
         logService.save(LogsRecord.LIKE, articleMapper.selectById(articleId).getTitle());
         return Response.info(ResponseEnum.LIKE_OK);
@@ -202,7 +207,7 @@ public class ArticleService implements IArticleService {
         map.put("article", article);
         map.put("previous", articleMapper.findPrevious(articleId));
         map.put("next", articleMapper.findNext(articleId));
-        
+
         /**
          * 增加查看记录
          */
