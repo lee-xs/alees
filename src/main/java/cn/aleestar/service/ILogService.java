@@ -7,15 +7,15 @@ import java.util.List;
 
 public interface ILogService {
 
-    void saveOrUpdate(String title, String content);
+    void save(String title, String content);
 
-    List<Log> findByUserId();
+    //List<Log> findByUserId();
 
-    Log findByUserIdAndLike();
+    //Log findByUserIdAndLike();
 
-    Log findByUserIdAndView(String content);
+    //Log findByUserIdAndView(String content);
 
-    Integer findCount();
+    //Integer findCount();
 
     Page<Log> findPage(Integer pageCode, Integer pageSize);
 }

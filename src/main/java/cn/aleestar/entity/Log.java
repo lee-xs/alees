@@ -24,6 +24,16 @@ public class Log {
      */
     private Integer userId;
 
+    /**
+     * 用户名
+     */
+    private String username;
+
+    /**
+     * 用户ip
+     */
+    private String userIp;
+
 
     /**
      * 访问类型

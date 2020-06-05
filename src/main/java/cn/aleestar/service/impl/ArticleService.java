@@ -165,7 +165,12 @@ public class ArticleService implements IArticleService {
         if(recordService.findPraised(articleId, userId)){
             return Response.info(ResponseEnum.LIKE_ERR);
         }
+
+        //更新喜欢字段为1
         recordService.updatePraised(articleId, userId);
+
+        //记录点赞日志
+        logService.save(LogsRecord.LIKE, articleMapper.selectById(articleId).getTitle());
         return Response.info(ResponseEnum.LIKE_OK);
     }
 
@@ -198,7 +203,9 @@ public class ArticleService implements IArticleService {
         map.put("previous", articleMapper.findPrevious(articleId));
         map.put("next", articleMapper.findNext(articleId));
         //增加访问量
-        addViews(article.getId(), article.getTitle());
+        articleMapper.addViews(article.getId());
+        //清除文章缓存 文章列表缓存
+        redisUtils.delete("article*");
 
         /**
          * 增加查看记录
@@ -211,7 +218,7 @@ public class ArticleService implements IArticleService {
         }
 
         //记录查看文章日志记录
-        logService.saveOrUpdate(LogsRecord.ARTICLE, article.getTitle());
+        logService.save(LogsRecord.ARTICLE, article.getTitle());
         return Response.info(ResponseStatus.OK, map);
     }
 
@@ -376,14 +383,14 @@ public class ArticleService implements IArticleService {
      * 遍历日志查看是否查看过该文章 如果没有则增加查看次数
      * @param id
      */
-    private void addViews(Integer id, String content) {
-        Log log = logService.findByUserIdAndView(content);
-        if(log == null){
-            articleMapper.addViews(id);
-            //清除文章缓存 文章列表缓存
-            redisUtils.delete("article*");
-        }
-    }
+//    private void addViews(Integer id, String content) {
+//        Log log = logService.findByUserIdAndView(content);
+//        if(log == null){
+//            articleMapper.addViews(id);
+//            //清除文章缓存 文章列表缓存
+//            redisUtils.delete("article*");
+//        }
+//    }
 
 
     /**==============================关联关系处理==============================**/

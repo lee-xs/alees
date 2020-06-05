@@ -1,6 +1,7 @@
 package cn.aleestar.service.impl;
 
 import cn.aleestar.entity.Log;
+import cn.aleestar.entity.User;
 import cn.aleestar.intefaces.LogsRecord;
 import cn.aleestar.mapper.LogMapper;
 import cn.aleestar.service.ILogService;
@@ -30,15 +31,21 @@ public class LogService implements ILogService {
      * @param content
      */
     @Override
-    public void saveOrUpdate(String title, String content) {
-        Log log = findByUserIdAndView(content);
-        if(log != null){
-            log.setTime(new Date());
-            logMapper.updateById(log);
-            return;
-        }
-        log = new Log();
-        log.setUserId(getUser())
+    public void save(String title, String content) {
+//        Log log = findByUserIdAndView(content);
+//        if(log != null){
+//            log.setTime(new Date());
+//            logMapper.updateById(log);
+//            return;
+//        }
+
+        String ip = request.getHeader("ipAddress");
+        User user = userService.findByIp(ip);
+
+        Log log = new Log();
+        log.setUserId(user.getId())
+           .setUsername(user.getUsername())
+           .setUserIp(ip)
            .setTitle(title)
            .setContent(content)
            .setTime(new Date());
@@ -49,29 +56,29 @@ public class LogService implements ILogService {
      * 根据用户用户id查看
      * @return
      */
-    @Override
-    public List<Log> findByUserId() {
-        return logMapper.findByUserId(getUser());
-    }
+//    @Override
+//    public List<Log> findByUserId() {
+//        return logMapper.findByUserId(getUser());
+//    }
 
-    @Override
-    public Log findByUserIdAndLike() {
-        return logMapper.findByUserIdAndLike(getUser(), LogsRecord.LIKE);
-    }
+//    @Override
+//    public Log findByUserIdAndLike() {
+//        return logMapper.findByUserIdAndLike(getUser(), LogsRecord.LIKE);
+//    }
 
-    @Override
-    public Log findByUserIdAndView(String content) {
-        return logMapper.findByUserIdAndView(getUser(), content);
-    }
+//    @Override
+//    public Log findByUserIdAndView(String content) {
+//        return logMapper.findByUserIdAndView(getUser(), content);
+//    }
 
     /**
      * 日志总量 = 访问量
      * @return
      */
-    @Override
-    public Integer findCount() {
-        return logMapper.findCount();
-    }
+//    @Override
+//    public Integer findCount() {
+//        return logMapper.findCount();
+//    }
 
     @Override
     public Page<Log> findPage(Integer pageCode, Integer pageSize) {
@@ -89,7 +96,7 @@ public class LogService implements ILogService {
      * @return
      */
     private Integer getUser(){
-        String ip = IpUtils.getIpAddress(request);
+        String ip = request.getHeader("ipAddress");
         return userService.findByIp(ip).getId();
     }
 }

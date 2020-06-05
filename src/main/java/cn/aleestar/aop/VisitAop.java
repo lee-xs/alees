@@ -35,7 +35,8 @@ public class VisitAop {
 
     @Around("executionService()")
     public Object around(ProceedingJoinPoint pjp){
-        String ip = IpUtils.getIpAddress(request);
+        //String ip = IpUtils.getIpAddress(request);
+        String ip = request.getHeader("ipAddress");
         Date now = new Date();
         User user = userService.findByIp(ip);
         if(user != null){
@@ -58,6 +59,8 @@ public class VisitAop {
         //返回原本应该执行的方法的返回值
         return result;
     }
+
+
 //  SecurityUtils.getSubject()
 //    @After("executionService()")
 //    public Object after(){
