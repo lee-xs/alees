@@ -202,11 +202,7 @@ public class ArticleService implements IArticleService {
         map.put("article", article);
         map.put("previous", articleMapper.findPrevious(articleId));
         map.put("next", articleMapper.findNext(articleId));
-        //增加访问量
-        articleMapper.addViews(article.getId());
-        //清除文章缓存 文章列表缓存
-        redisUtils.delete("article*");
-
+        
         /**
          * 增加查看记录
          */
@@ -215,6 +211,11 @@ public class ArticleService implements IArticleService {
             record.setUserId(userId);
             record.setArticleId(articleId);
             recordService.add(record);
+
+            //增加访问量
+            articleMapper.addViews(article.getId());
+            //清除文章缓存 文章列表缓存
+            redisUtils.delete("article*");
         }
 
         //记录查看文章日志记录
