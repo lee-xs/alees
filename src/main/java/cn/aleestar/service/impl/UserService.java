@@ -7,6 +7,8 @@ import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
+import java.util.Date;
+
 @Service
 public class UserService implements IUserService {
 
@@ -20,6 +22,7 @@ public class UserService implements IUserService {
 
     @Override
     public void update(User user) {
+        user.setLastVisitTime(new Date());
         userMapper.updateById(user);
     }
 

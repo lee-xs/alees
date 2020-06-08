@@ -2,15 +2,19 @@ package cn.aleestar.web.admin;
 
 import cn.aleestar.dto.Response;
 import cn.aleestar.entity.Admin;
+import cn.aleestar.entity.User;
 import cn.aleestar.enums.ResponseEnum;
 import cn.aleestar.service.impl.AdminService;
+import cn.aleestar.service.impl.UserService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpEntity;
 import org.springframework.http.HttpHeaders;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.web.client.RestTemplate;
 
+import javax.servlet.http.HttpServletRequest;
 import java.util.ArrayList;
+import java.util.Date;
 import java.util.List;
 
 @RestController
@@ -22,6 +26,9 @@ public class AdminController {
 
     @Autowired
     private RestTemplate restTemplate;
+
+    @Autowired
+    private UserService userService;
 
     @PutMapping
     public Response update(@RequestBody Admin admin){
@@ -59,6 +66,21 @@ public class AdminController {
         HttpEntity<String> entity = new HttpEntity<>(url, headers);
         String result = restTemplate.postForObject(apiUrl, entity, String.class);
         return Response.info(ResponseEnum.OK, result);
+    }
+
+    @PostMapping("/visit")
+    public Response visitUser(HttpServletRequest request){
+        String ip = request.getHeader("ipAddress");
+        Date now = new Date();
+        User user = userService.findByIp(ip);
+        if(user != null){
+            userService.update(user);
+        }else{
+            user = new User();
+            user.setIp(ip).setLastVisitTime(now).setVisitTime(now).setState(1);
+            userService.save(user);
+        }
+        return Response.info(ResponseEnum.OK);
     }
 
 }
