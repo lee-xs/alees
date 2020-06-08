@@ -67,20 +67,5 @@ public class AdminController {
         String result = restTemplate.postForObject(apiUrl, entity, String.class);
         return Response.info(ResponseEnum.OK, result);
     }
-
-    @PostMapping("/visit")
-    public Response visitUser(HttpServletRequest request){
-        String ip = request.getHeader("ipAddress");
-        Date now = new Date();
-        User user = userService.findByIp(ip);
-        if(user != null){
-            userService.update(user);
-        }else{
-            user = new User();
-            user.setIp(ip).setLastVisitTime(now).setVisitTime(now).setState(1);
-            userService.save(user);
-        }
-        return Response.info(ResponseEnum.OK);
-    }
-
+    
 }
