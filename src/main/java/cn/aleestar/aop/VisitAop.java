@@ -35,8 +35,8 @@ public class VisitAop {
 
     @Around("executionService()")
     public Object around(ProceedingJoinPoint pjp){
-        //String ip = IpUtils.getIpAddress(request);
-        String ip = request.getHeader("ipAddress");
+        String ip = IpUtils.getIpAddr(request);
+        //String ip = request.getHeader("ipAddress");
         Date now = new Date();
         User user = userService.findByIp(ip);
         if(user != null){
