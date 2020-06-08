@@ -34,14 +34,14 @@ public class FrontArticleController {
     @GetMapping("/{id}")
     public Response findById(@PathVariable Integer id, HttpServletRequest request){
         String ip = IpUtils.getIpAddress(request);
-        User user = userService.findByIp(IpUtils.getIpAddr(request));
+        User user = userService.findByIp(request.getHeader("ipAddress"));
         return articleService.findArticle(id, user.getId());
     }
 
     @PostMapping("/likes/{id}")
     public Response addLikes(@PathVariable Integer id, HttpServletRequest request){
         String ip = IpUtils.getIpAddress(request);
-        User user = userService.findByIp(IpUtils.getIpAddr(request));
+        User user = userService.findByIp(request.getHeader("ipAddress"));
         return articleService.addLikes(id, user.getId());
     }
 
