@@ -47,6 +47,9 @@ public class ArticleService implements IArticleService {
     private RecordService recordService;
 
     @Autowired
+    private UserService userService;
+
+    @Autowired
     private RedisUtils redisUtils;
 
     /**
@@ -150,24 +153,25 @@ public class ArticleService implements IArticleService {
     /**
      * 增加喜欢量
      * @param articleId
-     * @param userId
+     * @param ipAddress
      * @return
      */
     @Override
-    public Response addLikes(Integer articleId, Integer userId) {
+    public Response addLikes(Integer articleId, String ipAddress) {
 //        Log log = logService.findByUserIdAndLike();
 //        if(log == null){
 //            articleMapper.addLikes(id);
 //            return Response.info(ResponseEnum.LIKE_OK);
 //        }
 //        return Response.info(ResponseEnum.LIKE_ERR);
+        User user = userService.findByIp(ipAddress);
 
-        if(recordService.findPraised(articleId, userId)){
+        if(recordService.findPraised(articleId, user.getId())){
             return Response.info(ResponseEnum.LIKE_ERR);
         }
 
         //更新喜欢字段为1
-        recordService.updatePraised(articleId, userId);
+        recordService.updatePraised(articleId, user.getId());
 
         //增加访问量
         articleMapper.addLikes(articleId);
@@ -175,7 +179,7 @@ public class ArticleService implements IArticleService {
         redisUtils.delete("article*");
 
         //记录点赞日志
-        logService.save(LogsRecord.LIKE, articleMapper.selectById(articleId).getTitle());
+        logService.save(LogsRecord.LIKE, articleMapper.selectById(articleId).getTitle(), ipAddress);
         return Response.info(ResponseEnum.LIKE_OK);
     }
 
@@ -192,12 +196,14 @@ public class ArticleService implements IArticleService {
     /**
      * 查询文章详情
      * @param articleId
-     * @param userId
+     * @param ipAddress
      * @return
      */
     @Override
     @Transactional
-    public Response findArticle(Integer articleId, Integer userId) {
+    public Response findArticle(Integer articleId, String ipAddress) {
+        User user = userService.findByIp(ipAddress);
+
         Map<String, Article> map = new HashMap<>();
         Article article = articleMapper.selectById(articleId);
         if(article == null){
@@ -211,9 +217,9 @@ public class ArticleService implements IArticleService {
         /**
          * 增加查看记录
          */
-        if(!recordService.findExist(articleId, userId)){
+        if(!recordService.findExist(articleId, user.getId())){
             Record record = new Record();
-            record.setUserId(userId);
+            record.setUserId(user.getId());
             record.setArticleId(articleId);
             recordService.add(record);
 
@@ -224,7 +230,7 @@ public class ArticleService implements IArticleService {
         }
 
         //记录查看文章日志记录
-        logService.save(LogsRecord.ARTICLE, article.getTitle());
+        logService.save(LogsRecord.ARTICLE, article.getTitle(), ipAddress);
         return Response.info(ResponseStatus.OK, map);
     }
 

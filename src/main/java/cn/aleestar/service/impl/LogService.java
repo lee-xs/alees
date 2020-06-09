@@ -31,7 +31,7 @@ public class LogService implements ILogService {
      * @param content
      */
     @Override
-    public void save(String title, String content) {
+    public void save(String title, String content, String ipAddress) {
 //        Log log = findByUserIdAndView(content);
 //        if(log != null){
 //            log.setTime(new Date());
@@ -39,13 +39,12 @@ public class LogService implements ILogService {
 //            return;
 //        }
 
-        String ip = IpUtils.getIpAddress(request);
-        User user = userService.findByIp(ip);
+        User user = userService.findByIp(ipAddress);
 
         Log log = new Log();
         log.setUserId(user.getId())
            .setUsername(user.getUsername())
-           .setUserIp(ip)
+           .setUserIp(ipAddress)
            .setTitle(title)
            .setContent(content)
            .setTime(new Date());

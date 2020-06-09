@@ -7,7 +7,7 @@ import java.util.List;
 
 public interface ILogService {
 
-    void save(String title, String content);
+    void save(String title, String content, String ipAddress);
 
     //List<Log> findByUserId();
 

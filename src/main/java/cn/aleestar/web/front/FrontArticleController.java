@@ -32,17 +32,13 @@ public class FrontArticleController {
     }
 
     @GetMapping("/{id}")
-    public Response findById(@PathVariable Integer id, HttpServletRequest request){
-        String ip = IpUtils.getIpAddress(request);
-        User user = userService.findByIp(IpUtils.getIpAddress(request));
-        return articleService.findArticle(id, user.getId());
+    public Response findById(@PathVariable Integer id, @RequestParam("ipAddress") String ipAddress){
+        return articleService.findArticle(id, ipAddress);
     }
 
     @PostMapping("/likes/{id}")
-    public Response addLikes(@PathVariable Integer id, HttpServletRequest request){
-        String ip = IpUtils.getIpAddress(request);
-        User user = userService.findByIp(IpUtils.getIpAddress(request));
-        return articleService.addLikes(id, user.getId());
+    public Response addLikes(@PathVariable Integer id, @RequestParam("ipAddress") String ipAddress){
+        return articleService.addLikes(id, ipAddress);
     }
 
     @GetMapping("/likes/{id}")

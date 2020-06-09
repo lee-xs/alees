@@ -25,15 +25,14 @@ public class FrontUserController {
     }
 
     @PostMapping("/visit")
-    public Response visitUser(HttpServletRequest request){
-        String ip = request.getHeader("ipAddress");
+    public Response visitUser(@RequestParam("ipAddress") String ipAddress){
         Date now = new Date();
-        User user = userService.findByIp(ip);
+        User user = userService.findByIp(ipAddress);
         if(user != null){
             userService.update(user);
         }else{
             user = new User();
-            user.setIp(ip).setLastVisitTime(now).setVisitTime(now).setState(1);
+            user.setIp(ipAddress).setLastVisitTime(now).setVisitTime(now).setState(1);
             userService.save(user);
         }
         return Response.info(ResponseEnum.OK);
