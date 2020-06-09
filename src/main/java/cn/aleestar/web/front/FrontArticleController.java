@@ -32,26 +32,24 @@ public class FrontArticleController {
     }
 
     @GetMapping("/{id}")
-    public Response findById(@PathVariable Integer id, @RequestParam("ipAddress") String ipAddress){
-        return articleService.findArticle(id, ipAddress);
+    public Response findById(@PathVariable Integer id){
+        return articleService.findArticle(id);
     }
 
-    @PostMapping("/likes/{id}")
-    public Response addLikes(@PathVariable Integer id, @RequestParam("ipAddress") String ipAddress){
-        return articleService.addLikes(id, ipAddress);
+    @PostMapping("/views")
+    public Response addViews(@RequestParam("articleId")  Integer articleId, @RequestParam("id") String articleTitle, @RequestParam("ipAddress") String ipAddress){
+        return articleService.addViews(articleId, articleTitle, ipAddress);
+    }
+
+    @PostMapping("/likes")
+    public Response addLikes(@RequestParam("articleId") Integer articleId, @RequestParam("ipAddress") String ipAddress){
+        return articleService.addLikes(articleId, ipAddress);
     }
 
     @GetMapping("/likes/{id}")
     public Response findLikesCount(@PathVariable Integer id){
         return articleService.findLikesCount(id);
     }
-
-
-
-//    @PostMapping("/{id}")
-//    public Response addLikes(@PathVariable Integer id){
-//        return articleService.addLikes(id);
-//    }
 
     /**
      * 根据分类查询文章列表

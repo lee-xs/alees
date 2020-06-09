@@ -32,6 +32,15 @@ public interface IArticleService {
     Response update(Article article);
 
     /**
+     * 增加文章访问记录
+     * @param articleId
+     * @param articleTitle
+     * @param ipAddress
+     * @return
+     */
+    Response addViews(Integer articleId, String articleTitle, String ipAddress);
+
+    /**
      * 更新喜欢量
      * @param articleId
      * @param ipAddress
@@ -47,10 +56,9 @@ public interface IArticleService {
     /**
      * 查询文章详情
      * @param articleId
-     * @param ipAddress
      * @return
      */
-    Response findArticle(Integer articleId, String ipAddress);
+    Response findArticle(Integer articleId);
 
     /**
      * 分页查询文章数据
@@ -131,4 +139,5 @@ public interface IArticleService {
      * @return
      */
     Response findLikesCount(Integer id);
+
 }

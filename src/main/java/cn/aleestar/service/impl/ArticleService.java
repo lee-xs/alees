@@ -151,6 +151,36 @@ public class ArticleService implements IArticleService {
     }
 
     /**
+     * 首次访问增加文章访问量
+     * @param articleId
+     * @param articleTitle
+     * @param ipAddress
+     * @return
+     */
+    @Override
+    public Response addViews(Integer articleId, String articleTitle, String ipAddress) {
+        User user = userService.findByIp(ipAddress);
+        /**
+         * 增加查看记录
+         */
+        if(!recordService.findExist(articleId, user.getId())){
+            Record record = new Record();
+            record.setUserId(user.getId());
+            record.setArticleId(articleId);
+            recordService.add(record);
+
+            //增加访问量
+            articleMapper.addViews(articleId);
+            //清除文章缓存 文章列表缓存
+            redisUtils.delete("article*");
+        }
+
+        //记录查看文章日志记录
+        logService.save(LogsRecord.ARTICLE, articleTitle, ipAddress);
+        return Response.info(ResponseEnum.OK);
+    }
+
+    /**
      * 增加喜欢量
      * @param articleId
      * @param ipAddress
@@ -158,12 +188,6 @@ public class ArticleService implements IArticleService {
      */
     @Override
     public Response addLikes(Integer articleId, String ipAddress) {
-//        Log log = logService.findByUserIdAndLike();
-//        if(log == null){
-//            articleMapper.addLikes(id);
-//            return Response.info(ResponseEnum.LIKE_OK);
-//        }
-//        return Response.info(ResponseEnum.LIKE_ERR);
         User user = userService.findByIp(ipAddress);
 
         if(recordService.findPraised(articleId, user.getId())){
@@ -196,15 +220,12 @@ public class ArticleService implements IArticleService {
     /**
      * 查询文章详情
      * @param articleId
-     * @param ipAddress
      * @return
      */
     @Override
     @Transactional
-    public Response findArticle(Integer articleId, String ipAddress) {
-        User user = userService.findByIp(ipAddress);
-
-        Map<String, Article> map = new HashMap<>();
+    public Response findArticle(Integer articleId) {
+           Map<String, Article> map = new HashMap<>();
         Article article = articleMapper.selectById(articleId);
         if(article == null){
             return Response.info(ResponseEnum.CONTENT_NOT_EXISTS);
@@ -213,24 +234,6 @@ public class ArticleService implements IArticleService {
         map.put("article", article);
         map.put("previous", articleMapper.findPrevious(articleId));
         map.put("next", articleMapper.findNext(articleId));
-
-        /**
-         * 增加查看记录
-         */
-        if(!recordService.findExist(articleId, user.getId())){
-            Record record = new Record();
-            record.setUserId(user.getId());
-            record.setArticleId(articleId);
-            recordService.add(record);
-
-            //增加访问量
-            articleMapper.addViews(article.getId());
-            //清除文章缓存 文章列表缓存
-            redisUtils.delete("article*");
-        }
-
-        //记录查看文章日志记录
-        logService.save(LogsRecord.ARTICLE, article.getTitle(), ipAddress);
         return Response.info(ResponseStatus.OK, map);
     }
 
