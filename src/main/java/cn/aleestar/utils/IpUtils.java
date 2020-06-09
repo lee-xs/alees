@@ -7,18 +7,23 @@ import java.net.UnknownHostException;
 public class IpUtils {
 
     public static String  getIpAddress(HttpServletRequest request){
+        System.err.println(">>>>>>>>>>>>>>>>>>>>>");
         String ip = request.getHeader("x-forwarded-for");
         if (ip == null || ip.length() == 0 || "unknown".equalsIgnoreCase(ip)) {
             ip = request.getHeader("Proxy-Client-IP");
+            System.err.println("Proxy-Client-IP" + ip);
         }
         if (ip == null || ip.length() == 0 || "unknown".equalsIgnoreCase(ip)) {
             ip = request.getHeader("WL-Proxy-Client-IP");
+            System.err.println("WL-Proxy-Client-IP" + ip);
         }
         if (ip == null || ip.length() == 0 || "unknown".equalsIgnoreCase(ip)) {
             ip = request.getHeader("HTTP_CLIENT_IP");
+            System.err.println("HTTP_CLIENT_IP" + ip);
         }
         if (ip == null || ip.length() == 0 || "unknown".equalsIgnoreCase(ip)) {
             ip = request.getHeader("HTTP_X_FORWARDED_FOR");
+            System.err.println("HTTP_X_FORWARDED_FOR" + ip);
         }
         if (ip == null || ip.length() == 0 || "unknown".equalsIgnoreCase(ip)) {
             ip = request.getRemoteAddr();
@@ -33,6 +38,8 @@ public class IpUtils {
                 ip= inet.getHostAddress();
             }
         }
+        System.err.println(ip);
+        System.err.println("<<<<<<<<<<<<<<<<<");
         return ip;
     }
 

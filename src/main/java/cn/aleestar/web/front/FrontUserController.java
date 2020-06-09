@@ -23,7 +23,7 @@ public class FrontUserController {
                          @RequestParam(value = "pageSize", required = true) Integer pageSize){
         return Response.info(ResponseEnum.OK, userService.page(pageCode, pageSize));
     }
-    
+
     @PostMapping("/visit")
     public Response visitUser(HttpServletRequest request){
         String ip = request.getHeader("ipAddress");

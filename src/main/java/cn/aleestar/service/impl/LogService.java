@@ -39,7 +39,7 @@ public class LogService implements ILogService {
 //            return;
 //        }
 
-        String ip = request.getHeader("ipAddress");
+        String ip = IpUtils.getIpAddress(request);
         User user = userService.findByIp(ip);
 
         Log log = new Log();
