@@ -50,7 +50,7 @@ public interface ArticleMapper extends BaseMapper<Article> {
      * 查询热门文章
      * @return
      */
-    @Select("SELECT * FROM x_article WHERE state = 1 ORDER BY views DESC,likes DESC,comments DESC LIMIT 5")
+    @Select("SELECT * FROM x_article WHERE state = 1 ORDER BY views DESC, likes DESC, publish_time DESC, comments DESC LIMIT 5")
     List<Article> findHot();
 
     /**
