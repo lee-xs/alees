@@ -122,4 +122,15 @@ public class FrontArticleController {
         return Response.info(ResponseEnum.OK, articleService.findRecycle(pageCode, pageSize));
     }
 
+    @GetMapping("/search")
+    public Response findSearch(
+            @RequestParam(value = "pageCode", required = false, defaultValue = "1") Integer pageCode,
+            @RequestParam(value = "pageSize", required = true) Integer pageSize,
+            @RequestParam("search") String search){
+        if(CheckUtils.isNullInt(pageSize)){
+            return Response.info(ResponseEnum.PARAMETER_ERROR);
+        }
+        return Response.info(ResponseEnum.OK, articleService.findSearch(pageCode, pageSize, search));
+    }
+
 }

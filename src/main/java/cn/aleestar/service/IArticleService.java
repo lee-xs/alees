@@ -140,4 +140,12 @@ public interface IArticleService {
      */
     Response findLikesCount(Integer id);
 
+    /**
+     * 文章搜索
+     * @param pageCode
+     * @param pageSize
+     * @param search
+     * @return
+     */
+    Page<Article> findSearch(Integer pageCode, Integer pageSize, String search);
 }

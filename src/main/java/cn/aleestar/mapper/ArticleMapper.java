@@ -114,4 +114,11 @@ public interface ArticleMapper extends BaseMapper<Article> {
     @Select("SELECT id, title, publish_time FROM x_article WHERE state = 1 AND id > #{articleId} ORDER BY id limit 1")
     Article findNext(Integer articleId);
 
+    /**
+     * 搜索查询
+     * @param search
+     * @return
+     */
+    @Select("SELECT * FROM x_article WHERE state = 1 AND title LIKE concat('%', #{search},'%') OR content LIKE concat('%', #{search},'%') ORDER BY publish_time DESC")
+    List<Article> findSearch(String search, Page<Article> page);
 }

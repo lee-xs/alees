@@ -391,6 +391,17 @@ public class ArticleService implements IArticleService {
         return Response.info(ResponseEnum.OK, recordService.findPraisedCount(id));
     }
 
+    @Override
+    public Page<Article> findSearch(Integer pageCode, Integer pageSize, String search) {
+        Page<Article> page = new Page<>(pageCode, pageSize);
+        page.setRecords(articleMapper.findSearch(search, page));
+
+        page.getRecords().forEach((article) -> {
+            findCategoryTag(article);
+        });
+        return page;
+    }
+
 
     /**
      * 更新查看量
