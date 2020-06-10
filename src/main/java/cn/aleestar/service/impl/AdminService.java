@@ -1,5 +1,6 @@
 package cn.aleestar.service.impl;
 
+import cn.aleestar.dto.CacheConst;
 import cn.aleestar.dto.Response;
 import cn.aleestar.entity.Admin;
 import cn.aleestar.enums.ResponseEnum;
@@ -8,6 +9,7 @@ import cn.aleestar.service.IAdminService;
 import cn.aleestar.utils.CheckUtils;
 import cn.aleestar.utils.PasswordUtils;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.cache.annotation.CacheEvict;
 import org.springframework.stereotype.Service;
 
 @Service
@@ -36,6 +38,7 @@ public class AdminService implements IAdminService {
      * @return
      */
     @Override
+    @CacheEvict(value = CacheConst.SITE, allEntries = true, beforeInvocation = true)
     public Response update(Admin admin) {
         Admin oldAdmin = findOne();
         String salt = oldAdmin.getSalt();
