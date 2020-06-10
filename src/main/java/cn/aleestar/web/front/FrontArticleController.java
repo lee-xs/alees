@@ -37,7 +37,7 @@ public class FrontArticleController {
     }
 
     @PostMapping("/views")
-    public Response addViews(@RequestParam("articleId")  Integer articleId, @RequestParam("id") String articleTitle, @RequestParam("ipAddress") String ipAddress){
+    public Response addViews(@RequestParam("articleId")  Integer articleId, @RequestParam("articleTitle") String articleTitle, @RequestParam("ipAddress") String ipAddress){
         return articleService.addViews(articleId, articleTitle, ipAddress);
     }
 
