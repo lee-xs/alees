@@ -1,5 +1,7 @@
 package cn.aleestar.service.impl;
 
+import cn.aleestar.dto.Response;
+import cn.aleestar.dto.ResponseStatus;
 import cn.aleestar.entity.User;
 import cn.aleestar.mapper.UserMapper;
 import cn.aleestar.service.IUserService;
@@ -46,5 +48,19 @@ public class UserService implements IUserService {
     @Override
     public User findById(Integer userId) {
         return userMapper.selectById(userId);
+    }
+
+    @Override
+    public String[] findEmailArrBySubscribe() {
+        return userMapper.findEmailArrBySubscribe();
+    }
+
+    @Override
+    public Response updateSubscribe(String ip, String email) {
+        if(userMapper.findSubscribe(ip)){
+            return Response.info(ResponseStatus.ERR, "您已经订阅过本网站了");
+        }
+        userMapper.updateSubscribe(ip, email);
+        return Response.info(ResponseStatus.OK, "您已经成功订阅本网站！");
     }
 }

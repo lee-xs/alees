@@ -50,6 +50,9 @@ public class ArticleService implements IArticleService {
     private UserService userService;
 
     @Autowired
+    private EmailService emailService;
+
+    @Autowired
     private RedisUtils redisUtils;
 
     /**
@@ -71,8 +74,15 @@ public class ArticleService implements IArticleService {
         if(article.getState() == ArticleStateEnum.PUBLISHED.getState()){
             article.setPublishTime(now);
         }
+
         if(articleMapper.insert(article) == 1){
             Integer articleId = articleMapper.findLastId();
+
+            //查询所有的订阅者的邮箱
+            String[] toForm = userService.findEmailArrBySubscribe();
+            //给订阅者发送邮件
+            emailService.sendHtmlMail(toForm, "Aleestar博客", "https://aleestar.cn/" + articleId + ".html", article.getTitle());
+
             if(setCategoryRef(articleId, article.getCategory()) && setTagRef(articleId, article.getTag())){
                 return Response.info(ResponseEnum.OK);
             }

@@ -34,6 +34,13 @@ spring:
 #    elasticsearch:
 #      cluster-name: elasticsearch
 #      cluster-nodes: 127.0.0.1:9300
+  mail:
+    host: smtp.exmail.qq.com
+    port: 465
+    username: admin@aleestar.cn
+    password: ABC123abc...
+    test-connection: true
+    properties.mail.smtp.ssl.enable: true
 
 
 mybatis-plus:

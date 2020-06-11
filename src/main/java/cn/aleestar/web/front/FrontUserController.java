@@ -37,4 +37,9 @@ public class FrontUserController {
         }
         return Response.info(ResponseEnum.OK);
     }
+
+    @PutMapping("/subscribe/{ipAddress}/email/{email}")
+    public Response subscribe(@PathVariable("ipAddress") String ipAddress, @PathVariable("email") String email){
+        return userService.updateSubscribe(ipAddress, email);
+    }
 }
