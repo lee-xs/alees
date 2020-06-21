@@ -119,6 +119,6 @@ public interface ArticleMapper extends BaseMapper<Article> {
      * @param search
      * @return
      */
-    @Select("SELECT * FROM x_article WHERE state = 1 AND title LIKE concat('%', #{search},'%') OR content LIKE concat('%', #{search},'%') ORDER BY publish_time DESC")
+    @Select("SELECT * FROM x_article WHERE state = 1 AND (title LIKE concat('%', #{search},'%') OR content LIKE concat('%', #{search},'%')) ORDER BY publish_time DESC")
     List<Article> findSearch(String search, Page<Article> page);
 }
