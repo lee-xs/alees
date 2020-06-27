@@ -45,6 +45,7 @@ spring:
     test-connection: true
     properties.mail.smtp.ssl.enable: true
 
+
   servlet:
     multipart:
       max-file-size: 20MB
