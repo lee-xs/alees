@@ -30,6 +30,11 @@ public class Slide implements Serializable {
     private String url;
 
     /**
+     * 文章id
+     */
+    private Integer articleId;
+
+    /**
      * 幻灯片图片地址
      */
     private String cover;

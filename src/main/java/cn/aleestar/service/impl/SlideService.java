@@ -28,10 +28,7 @@ public class SlideService implements ISlideService {
     @Override
     @CacheEvict(value = CacheConst.SLIDE, allEntries = true, beforeInvocation = true)
     public Response save(Slide slide) {
-        if(slideMapper.findSortExists(slide.getSort())){
-            return Response.info(ResponseStatus.ERR, "排序编号已存在");
-        }
-
+        slide.setSort(slideMapper.findLastSort() + 1);
         if(slideMapper.insert(slide) == 0){
             return Response.info(ResponseEnum.ERR);
         }
@@ -67,10 +64,32 @@ public class SlideService implements ISlideService {
     @Override
     @CacheEvict(value = CacheConst.SLIDE, allEntries = true, beforeInvocation = true)
     public Response update(Slide slide) {
-        Slide oldSlide = slideMapper.selectById(slide.getId());
-        if(oldSlide.getSort() != slide.getSort() && slideMapper.findSortExists(slide.getSort())){
-            return Response.info(ResponseStatus.ERR, "排序编号已存在");
-        }
         return Response.info(ResponseEnum.OK, slideMapper.updateById(slide));
+    }
+
+    @Override
+    @CacheEvict(value = CacheConst.SLIDE, allEntries = true, beforeInvocation = true)
+    public Response updateSortUp(Integer id, Integer sort) {
+        Slide slide = slideMapper.findUpSort(sort);
+        if(slide == null){
+            return Response.info(ResponseStatus.ERR, "已是最高排序");
+        }
+
+        slideMapper.updateSort(id, slide.getSort());
+        slideMapper.updateSort(slide.getId(), sort);
+        return Response.info(ResponseEnum.OK);
+    }
+
+    @Override
+    @CacheEvict(value = CacheConst.SLIDE, allEntries = true, beforeInvocation = true)
+    public Response updateSortNext(Integer id, Integer sort) {
+        Slide slide = slideMapper.findNextSort(sort);
+        if(slide == null){
+            return Response.info(ResponseStatus.ERR, "已是最低排序");
+        }
+
+        slideMapper.updateSort(id, slide.getSort());
+        slideMapper.updateSort(slide.getId(), sort);
+        return Response.info(ResponseEnum.OK);
     }
 }

@@ -25,8 +25,17 @@ public class SlideController {
 
     @PutMapping
     public Response update(@RequestBody Slide slide){
-        //System.err.println(slide.toString());
         return slideService.update(slide);
+    }
+
+    @PutMapping("/sort/up/{id}/{sort}")
+    public Response updateSortUp(@PathVariable("id") Integer id, @PathVariable("sort") Integer sort){
+        return slideService.updateSortUp(id, sort);
+    }
+
+    @PutMapping("/sort/next/{id}/{sort}")
+    public Response updateSortNext(@PathVariable("id") Integer id, @PathVariable("sort") Integer sort){
+        return slideService.updateSortNext(id, sort);
     }
 
 }
