@@ -10,7 +10,7 @@ spring:
       #password: abc123
       password: aleestar123
       #url: jdbc:mysql://ali.aleestar.cn:3306/aleestar?useUnicode=true&characterEncoding=UTF-8&useSSL=false&serverTimezone=Asia/Shanghai
-      url: jdbc:mysql://cdb-8puoxctc.cd.tencentcdb.com:10168/aleestar?useUnicode=true&characterEncoding=UTF-8&useSSL=false&serverTimezone=Asia/Shanghai
+      url: jdbc:mysql://  -:10168/aleestar?useUnicode=true&characterEncoding=UTF-8&useSSL=false&serverTimezone=Asia/Shanghai
   redis:
     # Redis数据库索引（默认为0）
     database: 0
@@ -44,6 +44,12 @@ spring:
     password: ABC123abc...
     test-connection: true
     properties.mail.smtp.ssl.enable: true
+
+  servlet:
+    multipart:
+      max-file-size: 20MB
+      max-request-size: 100MB
+
 
 
 mybatis-plus:

@@ -13,6 +13,8 @@ import java.text.SimpleDateFormat;
 import java.util.ArrayList;
 import java.util.Date;
 import java.util.List;
+import java.util.regex.Matcher;
+import java.util.regex.Pattern;
 
 @RunWith(SpringRunner.class)
 @SpringBootTest
@@ -50,6 +52,18 @@ public class ApplicationTest {
         HttpEntity<String> entity = new HttpEntity<String>(urlBuffer.toString(), headers);
         String result = restTemplate.postForObject(apiUrl, entity, String.class);
         System.out.println(result);
+    }
+
+    @Test
+    public void nbsp(){
+        String nbsp = "&nbsp;";
+        String str = "哈哈哈哈哈&nbsp;哈哈哈哈哈打扫&nbsp;垃圾额&nbsp;的企鹅;";
+
+        Pattern p_script = Pattern.compile(nbsp, Pattern.CASE_INSENSITIVE);
+        Matcher m_script = p_script.matcher(str);
+        str = m_script.replaceAll("");// 过滤script标签
+
+        System.err.println(str);
     }
 
 }
