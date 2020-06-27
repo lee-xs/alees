@@ -15,7 +15,7 @@ public interface SlideMapper extends BaseMapper<Slide> {
     @Select("SELECT * FROM x_slide ORDER BY sort")
     List<Slide> findSlideAll();
 
-    @Select("SELECT sort FROM x_slide ORDER BY sort DESC limit 1")
+    @Select("SELECT MAX(sort) FROM x_slide")
     Integer findLastSort();
 
     @Select("SELECT id, sort FROM x_slide WHERE sort < #{sort} ORDER BY sort DESC limit 1")

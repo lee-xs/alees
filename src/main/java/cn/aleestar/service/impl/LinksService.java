@@ -2,7 +2,9 @@ package cn.aleestar.service.impl;
 
 import cn.aleestar.dto.CacheConst;
 import cn.aleestar.dto.Response;
+import cn.aleestar.dto.ResponseStatus;
 import cn.aleestar.entity.Links;
+import cn.aleestar.entity.Slide;
 import cn.aleestar.enums.LinksStateEnum;
 import cn.aleestar.enums.ResponseEnum;
 import cn.aleestar.mapper.LinksMapper;
@@ -29,12 +31,42 @@ public class LinksService implements ILinksService {
     @Override
     @CacheEvict(value = CacheConst.LINKS, allEntries = true, beforeInvocation = true)
     public Response add(Links links) {
-        return Response.info(ResponseEnum.OK, linksMapper.insert(links));
+        links.setSort(linksMapper.findLastSort() + 1);
+        if(linksMapper.insert(links) == 0){
+            return Response.info(ResponseEnum.ERR);
+        }
+        return Response.info(ResponseEnum.OK);
     }
 
     @Override
     public Integer findCount() {
         return linksMapper.findCount();
+    }
+
+    @Override
+    @CacheEvict(value = CacheConst.LINKS, allEntries = true, beforeInvocation = true)
+    public Response updateSortUp(Integer id, Integer sort) {
+        Links links = linksMapper.findUpSort(sort);
+        if(links == null){
+            return Response.info(ResponseStatus.ERR, "已是最高排序");
+        }
+
+        linksMapper.updateSort(id, links.getSort());
+        linksMapper.updateSort(links.getId(), sort);
+        return Response.info(ResponseEnum.OK);
+    }
+
+    @Override
+    @CacheEvict(value = CacheConst.LINKS, allEntries = true, beforeInvocation = true)
+    public Response updateSortNext(Integer id, Integer sort) {
+        Links links = linksMapper.findNextSort(sort);
+        if(links == null){
+            return Response.info(ResponseStatus.ERR, "已是最低排序");
+        }
+
+        linksMapper.updateSort(id, links.getSort());
+        linksMapper.updateSort(links.getId(), sort);
+        return Response.info(ResponseEnum.OK);
     }
 
     @Override
@@ -47,13 +79,10 @@ public class LinksService implements ILinksService {
                 || links.getEmail() == null){
             return Response.info(ResponseEnum.PARAMETER_IS_NULL);
         }
-        if(linksMapper.findSortExists(links.getSort())){
-            return Response.info(ResponseEnum.CONTENT_EXISTS);
-        }
         //设置友链的状态为待审核
         links.setState(LinksStateEnum.AUDIT.getState());
         links.setCreated(new Date());
-        links.setSort(linksMapper.findSortMax() + 1);
+        links.setSort(linksMapper.findLastSort() + 1);
         return Response.info(ResponseEnum.CHECK_PENDING, linksMapper.insert(links));
     }
 
@@ -115,11 +144,7 @@ public class LinksService implements ILinksService {
     @Override
     @CacheEvict(value = CacheConst.LINKS, allEntries = true, beforeInvocation = true)
     public Response update(Links links) {
-        if(linksMapper.selectById(links.getId()).getSort() != links.getSort() && linksMapper.findSortExists(links.getSort())){
-            return Response.info(ResponseEnum.CONTENT_EXISTS);
-        }
-        linksMapper.updateById(links);
-        return Response.info(ResponseEnum.OK);
+        return Response.info(ResponseEnum.OK, linksMapper.updateById(links));
     }
 
 

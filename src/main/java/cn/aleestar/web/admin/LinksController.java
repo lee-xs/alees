@@ -35,5 +35,14 @@ public class LinksController {
         return linksService.add(links);
     }
 
+    @PutMapping("/sort/up/{id}/{sort}")
+    public Response updateSortUp(@PathVariable("id") Integer id, @PathVariable("sort") Integer sort){
+        return linksService.updateSortUp(id, sort);
+    }
+
+    @PutMapping("/sort/next/{id}/{sort}")
+    public Response updateSortNext(@PathVariable("id") Integer id, @PathVariable("sort") Integer sort){
+        return linksService.updateSortNext(id, sort);
+    }
 
 }

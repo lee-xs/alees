@@ -42,7 +42,7 @@ public class Slide implements Serializable {
     /**
      * 排序编号
      */
-    private Integer sort = 1;
+    private Integer sort;
 
 
 }
