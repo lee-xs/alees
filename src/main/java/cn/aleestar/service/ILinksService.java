@@ -6,7 +6,7 @@ import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
 
 import java.util.List;
 
-public interface ILinksService {
+public interface ILinksService extends ISortService{
 
     Response save(Links links);
 
@@ -24,19 +24,4 @@ public interface ILinksService {
 
     Integer findCount();
 
-    /**
-     * 排序上升
-     * @param id
-     * @param sort
-     * @return
-     */
-    Response updateSortUp(Integer id, Integer sort);
-
-    /**
-     * 排序下降
-     * @param id
-     * @param sort
-     * @return
-     */
-    Response updateSortNext(Integer id, Integer sort);
 }

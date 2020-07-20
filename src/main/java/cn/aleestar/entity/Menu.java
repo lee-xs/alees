@@ -20,11 +20,28 @@ public class Menu implements Serializable {
     @TableId(type = IdType.AUTO)
     private Integer id;
 
-    private String name;
+    /**
+     * 站点目录索引
+     */
+    private String indexes;
 
+    /**
+     * 外部url连接
+     */
+    private String url;
+
+    /**
+     * 标题
+     */
     private String title;
 
-    private Integer weight;
+    /**
+     * 排序
+     */
+    private Integer sort;
 
+    /**
+     * 状态
+     */
     private Integer state;
 }

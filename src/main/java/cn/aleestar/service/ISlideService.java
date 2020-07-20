@@ -5,7 +5,7 @@ import cn.aleestar.entity.Slide;
 
 import java.util.List;
 
-public interface ISlideService {
+public interface ISlideService extends ISortService{
 
     /**
      * 添加幻灯片
@@ -33,20 +33,4 @@ public interface ISlideService {
      * @return
      */
     Response update(Slide slide);
-
-    /**
-     * 排序上升
-     * @param id
-     * @param sort
-     * @return
-     */
-    Response updateSortUp(Integer id, Integer sort);
-
-    /**
-     * 排序下降
-     * @param id
-     * @param sort
-     * @return
-     */
-    Response updateSortNext(Integer id, Integer sort);
 }

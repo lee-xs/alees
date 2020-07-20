@@ -6,7 +6,7 @@ import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
 
 import java.util.List;
 
-public interface IMenuService {
+public interface IMenuService extends ISortService {
 
     /**
      * 查所有导航菜单
@@ -50,4 +50,5 @@ public interface IMenuService {
      * @return
      */
     Response updateState(Integer id, Integer state);
+
 }

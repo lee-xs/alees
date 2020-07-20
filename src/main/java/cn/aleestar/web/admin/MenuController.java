@@ -34,4 +34,14 @@ public class MenuController {
         return menuService.updateState(id, state);
     }
 
+    @PutMapping("/sort/up/{id}/{sort}")
+    public Response updateSortUp(@PathVariable("id") Integer id, @PathVariable("sort") Integer sort){
+        return menuService.updateSortUp(id, sort);
+    }
+
+    @PutMapping("/sort/next/{id}/{sort}")
+    public Response updateSortNext(@PathVariable("id") Integer id, @PathVariable("sort") Integer sort){
+        return menuService.updateSortNext(id, sort);
+    }
+
 }
