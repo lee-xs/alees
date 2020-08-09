@@ -11,6 +11,7 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
 import javax.servlet.http.HttpServletRequest;
+import java.util.Calendar;
 import java.util.Date;
 import java.util.List;
 
@@ -39,16 +40,24 @@ public class LogService implements ILogService {
 //            return;
 //        }
 
-        User user = userService.findByIp(ipAddress);
+        Date now = new Date();
+        Calendar calendar = Calendar.getInstance();
+        calendar.setTime(now);
+        calendar.add(Calendar.DAY_OF_MONTH, -1);
+        //获取昨天同一时刻
+        Date yesterDay = calendar.getTime();
+        if(!logMapper.findLastLogRecordExist(title, content, ipAddress, yesterDay)){
+            User user = userService.findByIp(ipAddress);
 
-        Log log = new Log();
-        log.setUserId(user.getId())
-           .setUsername(user.getUsername())
-           .setUserIp(ipAddress)
-           .setTitle(title)
-           .setContent(content)
-           .setTime(new Date());
-        logMapper.insert(log);
+            Log log = new Log();
+            log.setUserId(user.getId())
+                    .setUsername(user.getUsername())
+                    .setUserIp(ipAddress)
+                    .setTitle(title)
+                    .setContent(content)
+                    .setTime(now);
+            logMapper.insert(log);
+        }
     }
 
     /**
@@ -88,6 +97,15 @@ public class LogService implements ILogService {
             log.setUser(userService.findById(log.getUserId()));
         });
         return page;
+    }
+
+    /**
+     * 操作日志总量
+     * @return
+     */
+    @Override
+    public Integer findCount() {
+        return logMapper.findCount();
     }
 
     /**

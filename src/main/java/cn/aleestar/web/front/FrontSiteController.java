@@ -38,7 +38,7 @@ public class FrontSiteController {
         JSONObject o = siteService.siteInfo();
         o.put("articleCount",  articleService.findCount());//文章总量
         o.put("linksCount", linksService.findCount());//友链总量
-        o.put("visitCount", recordService.findCount());//访问总量
+        o.put("visitCount", recordService.findCount() + logService.findCount());//访问总量
         o.put("userCount", userService.findCount());//访问者总量
         //o.remove("admin");
         return Response.info(ResponseEnum.OK, o);

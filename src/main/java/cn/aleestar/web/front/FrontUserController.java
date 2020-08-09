@@ -3,12 +3,15 @@ package cn.aleestar.web.front;
 import cn.aleestar.dto.Response;
 import cn.aleestar.entity.User;
 import cn.aleestar.enums.ResponseEnum;
+import cn.aleestar.intefaces.LogsRecord;
+import cn.aleestar.service.impl.LogService;
 import cn.aleestar.service.impl.UserService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.*;
 
 import javax.servlet.http.HttpServletRequest;
 import java.util.Date;
+import java.util.logging.LogRecord;
 
 
 @RestController
@@ -17,6 +20,8 @@ public class FrontUserController {
 
     @Autowired
     private UserService userService;
+    @Autowired
+    private LogService logService;
 
     @GetMapping("/page")
     public Response page(@RequestParam(value = "pageCode", required = false, defaultValue = "1") Integer pageCode,
@@ -35,6 +40,8 @@ public class FrontUserController {
             user.setIp(ipAddress).setLastVisitTime(now).setVisitTime(now).setState(1);
             userService.save(user);
         }
+        //记录访问日志
+        logService.save(LogsRecord.VISIT, "", ipAddress);
         return Response.info(ResponseEnum.OK);
     }
 

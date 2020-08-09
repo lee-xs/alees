@@ -18,4 +18,6 @@ public interface ILogService {
     //Integer findCount();
 
     Page<Log> findPage(Integer pageCode, Integer pageSize);
+
+    Integer findCount();
 }
