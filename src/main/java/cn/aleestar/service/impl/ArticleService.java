@@ -62,7 +62,7 @@ public class ArticleService implements IArticleService {
      */
     @Override
     @Transactional
-    @CacheEvict(value = {CacheConst.ARTICLE_NAME, CacheConst.ARTICLE_LIST}, allEntries = true, beforeInvocation = true)
+    @CacheEvict(value = {CacheConst.ARTICLE_NAME, CacheConst.ARTICLE_LIST, CacheConst.ARTICLE_COUNT}, allEntries = true, beforeInvocation = true)
     public Response save(Article article) {
         //过滤MD格式文章内容 - 设置摘要
         String summary = HtmlTagFiltrationUtils.filterHtmlTag(article.getHtml());
@@ -97,7 +97,7 @@ public class ArticleService implements IArticleService {
      */
     @Override
     @Transactional
-    @CacheEvict(value = {CacheConst.ARTICLE_NAME, CacheConst.ARTICLE_LIST}, allEntries = true, beforeInvocation = true)
+    @CacheEvict(value = {CacheConst.ARTICLE_NAME, CacheConst.ARTICLE_LIST, CacheConst.ARTICLE_COUNT}, allEntries = true, beforeInvocation = true)
     public Response delete(Integer... ids) {
         if(CheckUtils.isNullArr(ids)){
             return Response.info(ResponseEnum.PARAMETER_ERROR);
@@ -270,6 +270,7 @@ public class ArticleService implements IArticleService {
      * @return
      */
     @Override
+    @Cacheable(value = CacheConst.ARTICLE_COUNT)
     public Integer findCount() {
         return articleMapper.findCount();
     }
@@ -317,6 +318,7 @@ public class ArticleService implements IArticleService {
      * @return
      */
     @Override
+    @Cacheable(value = CacheConst.HOT_ARTICLE_LIST)
     public List<Article> findHot() {
         List<Article> articleList = articleMapper.findHot();
         articleList.forEach((article) -> {
@@ -390,7 +392,7 @@ public class ArticleService implements IArticleService {
     }
 
     @Override
-    @CacheEvict(value = {CacheConst.ARTICLE_NAME, CacheConst.ARTICLE_LIST}, allEntries = true, beforeInvocation = true)
+    @CacheEvict(value = {CacheConst.ARTICLE_NAME, CacheConst.ARTICLE_LIST, CacheConst.ARTICLE_COUNT}, allEntries = true, beforeInvocation = true)
     public Response moveRecycle(Integer id) {
         articleMapper.moveRecycle(id);
         return Response.info(ResponseEnum.OK);

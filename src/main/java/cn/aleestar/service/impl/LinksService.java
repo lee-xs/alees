@@ -29,7 +29,7 @@ public class LinksService implements ILinksService {
 
 
     @Override
-    @CacheEvict(value = CacheConst.LINKS, allEntries = true, beforeInvocation = true)
+    @CacheEvict(value = {CacheConst.LINKS, CacheConst.LINKS_COUNT}, allEntries = true, beforeInvocation = true)
     public Response add(Links links) {
         links.setSort(linksMapper.findLastSort() + 1);
         if(linksMapper.insert(links) == 0){
@@ -39,6 +39,7 @@ public class LinksService implements ILinksService {
     }
 
     @Override
+    @Cacheable(value = CacheConst.LINKS_COUNT)
     public Integer findCount() {
         return linksMapper.findCount();
     }
@@ -70,7 +71,7 @@ public class LinksService implements ILinksService {
     }
 
     @Override
-    @CacheEvict(value = CacheConst.LINKS, allEntries = true, beforeInvocation = true)
+    @CacheEvict(value = {CacheConst.LINKS, CacheConst.LINKS_COUNT}, allEntries = true, beforeInvocation = true)
     public Response save(Links links) {
         //判断用户提交的友链信息是否有空值
         if(links.getName() == null
@@ -92,7 +93,7 @@ public class LinksService implements ILinksService {
      * @return
      */
     @Override
-    @CacheEvict(value = CacheConst.LINKS, allEntries = true, beforeInvocation = true)
+    @CacheEvict(value = {CacheConst.LINKS, CacheConst.LINKS_COUNT}, allEntries = true, beforeInvocation = true)
     public Response updateState(Integer id, Integer state) {
         if(linksMapper.updateState(id, state) == 0){
             return Response.info(ResponseEnum.ERR);
@@ -107,7 +108,7 @@ public class LinksService implements ILinksService {
      */
     @Override
     @Transactional
-    @CacheEvict(value = CacheConst.LINKS, allEntries = true, beforeInvocation = true)
+    @CacheEvict(value = {CacheConst.LINKS, CacheConst.LINKS_COUNT}, allEntries = true, beforeInvocation = true)
     public Response delete(Integer... ids) {
         if(CheckUtils.isNullArr(ids)){
             return Response.info(ResponseEnum.PARAMETER_ERROR);

@@ -1,5 +1,6 @@
 package cn.aleestar.service.impl;
 
+import cn.aleestar.dto.CacheConst;
 import cn.aleestar.dto.Response;
 import cn.aleestar.dto.ResponseStatus;
 import cn.aleestar.entity.User;
@@ -7,6 +8,7 @@ import cn.aleestar.mapper.UserMapper;
 import cn.aleestar.service.IUserService;
 import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.cache.annotation.Cacheable;
 import org.springframework.stereotype.Service;
 
 import java.util.Date;
