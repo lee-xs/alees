@@ -332,6 +332,7 @@ public class ArticleService implements IArticleService {
      * @return
      */
     @Override
+    @Cacheable(value = CacheConst.ARTICLE_RAND)
     public List<Article> findRand() {
         List<Article> articleList = articleMapper.findAll();
         List<Article> result = new ArrayList<>();

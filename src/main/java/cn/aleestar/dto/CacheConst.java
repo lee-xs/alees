@@ -28,4 +28,6 @@ public class CacheConst {
     public static final String USER_COUNT = "USER_COUNT";
     /** 热门文章 */
     public static final String HOT_ARTICLE_LIST = "HOT_ARTICLE_LIST";
+    /** 随机文章列表 */
+    public static final String ARTICLE_RAND = "ARTICLE_RAND";
 }
