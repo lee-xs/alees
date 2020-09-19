@@ -75,16 +75,6 @@ public class Site implements Serializable {
     private String wechatCode;
 
     /**
-     * github地址
-     */
-    private String github;
-
-    /**
-     * gitee码云地址
-     */
-    private String gitee;
-
-    /**
      * 公众号二维码
      */
     private String wechatOaCode;
@@ -93,6 +83,16 @@ public class Site implements Serializable {
      * 小程序二维码
      */
     private String mpCode;
+
+    /**
+     * github地址
+     */
+    private String github;
+
+    /**
+     * gitee码云地址
+     */
+    private String gitee;
 
     /**
      * 运行时间
