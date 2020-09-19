@@ -80,7 +80,7 @@ public class FrontArticleController {
     public Response findPageByTag(
             @RequestParam(value = "pageCode", required = false, defaultValue = "1") Integer pageCode,
             @RequestParam(value = "pageSize", required = true) Integer pageSize,
-            @RequestParam("tagName") String tagName){
+            @RequestParam("name") String tagName){
         if(CheckUtils.isNullInt(pageSize)){
             return Response.info(ResponseEnum.PARAMETER_ERROR);
         }
