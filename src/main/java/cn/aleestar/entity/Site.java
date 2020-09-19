@@ -85,6 +85,16 @@ public class Site implements Serializable {
     private String gitee;
 
     /**
+     * 公众号二维码
+     */
+    private String wechatOaCode;
+
+    /**
+     * 小程序二维码
+     */
+    private String mpCode;
+
+    /**
      * 运行时间
      */
     @DateTimeFormat(pattern = "yyyy-MM-dd hh:mm:ss")
