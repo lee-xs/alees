@@ -80,6 +80,16 @@ public class Site implements Serializable {
     private String wechatOaCode;
 
     /**
+     * 微信名
+     */
+    private String wechatName;
+
+    /**
+     * 微信号码
+     */
+    private String wechatMark;
+
+    /**
      * 小程序二维码
      */
     private String mpCode;
