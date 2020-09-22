@@ -27,7 +27,7 @@
         <where>
             <if test="state != null"> state = #{state}</if>
         </where>
-        ORDER BY publish_time DESC
+        ORDER BY is_top DESC, publish_time DESC
     </select>
 
     <select id="findPageByCategory" parameterType="java.lang.String" resultMap="baseResultMap">

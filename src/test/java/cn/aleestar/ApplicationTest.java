@@ -1,5 +1,6 @@
 package cn.aleestar;
 
+import cn.aleestar.utils.SnowFlakeUtils;
 import org.junit.Test;
 import org.junit.runner.RunWith;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -64,6 +65,13 @@ public class ApplicationTest {
         str = m_script.replaceAll("");// 过滤script标签
 
         System.err.println(str);
+    }
+
+    @Test
+    public void snowFlake(){
+        for(int i = 10; i > 0; i--){
+            System.err.println(SnowFlakeUtils.nextId());
+        }
     }
 
 }

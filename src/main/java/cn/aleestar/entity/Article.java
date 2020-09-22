@@ -95,6 +95,11 @@ public class Article implements Serializable {
     private Integer allowComment = 1;
 
     /**
+     * 置顶默认0不置顶 1置顶
+     */
+    private Integer isTop;
+
+    /**
      * 发布时间
      */
     @DateTimeFormat(pattern = "yyyy-MM-dd HH:mm")

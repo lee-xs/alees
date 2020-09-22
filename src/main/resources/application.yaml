@@ -66,3 +66,9 @@ qiniu:
   secretKey: TEqAXQagJYqS_S9xXKj9KpLQjFXshIlha86kWluS
   bucket: aleestar
   path: http://qiniu.aleestar.cn
+
+
+#雪花算法配置
+snowFlake:
+  datacenterId: 1 #数据中心
+  machineId: 1  #机器标识
