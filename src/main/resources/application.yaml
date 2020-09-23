@@ -37,8 +37,8 @@ spring:
   mail:
     host: smtp.exmail.qq.com
     port: 465
-    username: admin@aleestar.cn
-    password: ABC123abc...
+    username: service@mail.aleestar.cn
+    password: NIO009008bio
     test-connection: true
     properties.mail.smtp.ssl.enable: true
 
