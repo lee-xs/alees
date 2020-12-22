@@ -145,6 +145,8 @@
     </dependencies>
 
     <build>
+        <!-- maven打包指定jar名 -->
+        <finalName>aleestar</finalName>
         <plugins>
             <plugin>
                 <groupId>org.springframework.boot</groupId>
