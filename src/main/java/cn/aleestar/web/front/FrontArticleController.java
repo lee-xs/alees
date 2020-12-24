@@ -1,16 +1,12 @@
 package cn.aleestar.web.front;
 
 import cn.aleestar.dto.Response;
-import cn.aleestar.entity.User;
 import cn.aleestar.enums.ResponseEnum;
 import cn.aleestar.service.impl.ArticleService;
 import cn.aleestar.service.impl.UserService;
 import cn.aleestar.utils.CheckUtils;
-import cn.aleestar.utils.IpUtils;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.*;
-
-import javax.servlet.http.HttpServletRequest;
 
 @RestController
 @RequestMapping("/article")
@@ -44,6 +40,11 @@ public class FrontArticleController {
     @PostMapping("/likes")
     public Response addLikes(@RequestParam("articleId") Integer articleId, @RequestParam("ipAddress") String ipAddress){
         return articleService.addLikes(articleId, ipAddress);
+    }
+
+    @PutMapping("/comments/{articleId}")
+    public void addComments(@PathVariable("articleId") Integer articleId){
+        articleService.updateComments(articleId);
     }
 
     @GetMapping("/likes/{id}")

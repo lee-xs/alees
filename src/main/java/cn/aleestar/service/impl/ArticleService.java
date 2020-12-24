@@ -222,6 +222,7 @@ public class ArticleService implements IArticleService {
      * @param id
      */
     @Override
+    @CacheEvict(value = {CacheConst.ARTICLE_NAME, CacheConst.ARTICLE_LIST}, allEntries = true, beforeInvocation = true)
     public void updateComments(Integer id) {
         articleMapper.updateComments(id);
     }
