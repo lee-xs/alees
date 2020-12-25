@@ -100,6 +100,11 @@ public class Article implements Serializable {
     private Integer isTop;
 
     /**
+     * 字符数
+     */
+    private Integer charecter;
+
+    /**
      * 发布时间
      */
     @DateTimeFormat(pattern = "yyyy-MM-dd HH:mm")

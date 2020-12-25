@@ -67,6 +67,7 @@ public class ArticleService implements IArticleService {
         //过滤MD格式文章内容 - 设置摘要
         String summary = HtmlTagFiltrationUtils.filterHtmlTag(article.getHtml());
         StringBuffer sb = new StringBuffer(summary);
+        article.setCharecter(summary.length());
         article.setSummary(sb.substring(0, sb.length() > 100? 100 : sb.length()));
         Date now = new Date();
         article.setCreateTime(now);
@@ -136,6 +137,7 @@ public class ArticleService implements IArticleService {
         String summary = HtmlTagFiltrationUtils.filterHtmlTag(article.getHtml());
         StringBuffer sb = new StringBuffer(summary);
         Date now = new Date();
+        article.setCharecter(summary.length());
         article.setSummary(sb.substring(0, sb.length() > 100? 100 : sb.length()));
         article.setEditTime(now);
 //        if(article.getState() == ArticleStateEnum.PUBLISHED.getState()){
