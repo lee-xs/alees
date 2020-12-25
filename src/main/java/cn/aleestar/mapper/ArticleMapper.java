@@ -1,6 +1,5 @@
 package cn.aleestar.mapper;
 
-import cn.aleestar.dto.Response;
 import cn.aleestar.entity.Article;
 import com.baomidou.mybatisplus.core.mapper.BaseMapper;
 import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
@@ -121,4 +120,7 @@ public interface ArticleMapper extends BaseMapper<Article> {
      */
     @Select("SELECT * FROM x_article WHERE state = 1 AND (title LIKE concat('%', #{search},'%') OR content LIKE concat('%', #{search},'%')) ORDER BY publish_time DESC")
     List<Article> findSearch(String search, Page<Article> page);
+
+    @Select("SELECT SUM(comments) FROM x_articl` where state = 1")
+    Integer findCommentsCount();
 }

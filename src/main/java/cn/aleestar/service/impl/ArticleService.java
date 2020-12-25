@@ -418,6 +418,11 @@ public class ArticleService implements IArticleService {
         return page;
     }
 
+    @Override
+    public Integer findCommentsCount() {
+        return articleMapper.findCommentsCount();
+    }
+
 
     /**
      * 更新查看量

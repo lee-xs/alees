@@ -6,7 +6,6 @@ import com.alibaba.fastjson.JSONObject;
 import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
 
 import java.util.List;
-import java.util.Map;
 
 public interface IArticleService {
 
@@ -148,4 +147,10 @@ public interface IArticleService {
      * @return
      */
     Page<Article> findSearch(Integer pageCode, Integer pageSize, String search);
+
+    /**
+     * 评论量
+     * @return
+     */
+    Integer findCommentsCount();
 }
