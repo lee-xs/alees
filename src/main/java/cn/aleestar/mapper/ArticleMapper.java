@@ -121,6 +121,6 @@ public interface ArticleMapper extends BaseMapper<Article> {
     @Select("SELECT * FROM x_article WHERE state = 1 AND (title LIKE concat('%', #{search},'%') OR content LIKE concat('%', #{search},'%')) ORDER BY publish_time DESC")
     List<Article> findSearch(String search, Page<Article> page);
 
-    @Select("SELECT SUM(comments) FROM x_articl` where state = 1")
+    @Select("SELECT SUM(comments) FROM x_article where state = 1")
     Integer findCommentsCount();
 }
