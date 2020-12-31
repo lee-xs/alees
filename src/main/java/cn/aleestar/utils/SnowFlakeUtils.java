@@ -80,6 +80,7 @@ public class SnowFlakeUtils {
             return System.currentTimeMillis();
         }
     }
+
     public static long nextId() {
         return SnowFlakeUtils.SnowFlake.SNOW_FLAKE.nextId();
     }

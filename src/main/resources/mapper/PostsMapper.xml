@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd" >
+<mapper namespace="cn.aleestar.mapper.PostsMapper" >
+
+    <resultMap id="baseResultMap" type="cn.aleestar.entity.Posts">
+        <id column="id" property="id" jdbcType="INTEGER"/>
+        <result column="title" property="title" jdbcType="VARCHAR"/>
+        <result column="author" property="author" jdbcType="VARCHAR"/>
+        <result column="cover" property="cover" jdbcType="VARCHAR"/>
+        <result column="content" property="content" jdbcType="VARCHAR"/>
+        <result column="html" property="html" jdbcType="VARCHAR"/>
+        <result column="url" property="url" jdbcType="VARCHAR"/>
+        <result column="summary" property="summary" jdbcType="VARCHAR"/>
+        <result column="status" property="status" jdbcType="INTEGER"/>
+        <result column="views" property="views" jdbcType="INTEGER"/>
+        <result column="likes" property="likes" jdbcType="INTEGER"/>
+        <result column="comments" property="comments" jdbcType="INTEGER"/>
+        <result column="source" property="source" jdbcType="INTEGER"/>
+        <result column="allow_comment" property="allowComment" jdbcType="INTEGER"/>
+        <result column="publish_time" property="publishTime" jdbcType="TIMESTAMP"/>
+        <result column="edit_time" property="editTime" jdbcType="TIMESTAMP"/>
+        <result column="create_time" property="createTime" jdbcType="TIMESTAMP"/>
+    </resultMap>
+
+    <select id="findPageByClassify" parameterType="java.lang.String" resultMap="baseResultMap">
+        SELECT p.* FROM aleestar_posts p
+        LEFT JOIN aleestar_posts_classify pc ON p.id = pc.posts_id
+        LEFT JOIN aleestar_classify c ON pc.classify_id = c.id
+        WHERE c.name = #{name} AND p.status = 1
+        ORDER BY p.publish_time DESC
+    </select>
+
+    <select id="findPageByTag" parameterType="java.lang.String" resultMap="baseResultMap">
+        SELECT p.* FROM aleestar_posts p
+        LEFT JOIN aleestar_posts_tag pt ON p.id = pt.posts_id
+        LEFT JOIN aleestar_tag t ON pt.tag_id = t.id
+        WHERE t.name = #{name} AND p.status = 1
+        ORDER BY p.publish_time DESC
+    </select>
+
+</mapper>

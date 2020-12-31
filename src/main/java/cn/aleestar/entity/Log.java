@@ -13,48 +13,26 @@ import java.util.Date;
 
 @Data
 @Accessors(chain = true)
-@TableName(value = "x_log")
+@TableName(value = "aleestar_log")
 public class Log {
 
-    @TableId(type = IdType.AUTO)
-    private Integer id;
-
-    /**
-     * 用户Id
-     */
-    private Integer userId;
-
-    /**
-     * 用户名
-     */
+    @TableId(type = IdType.ID_WORKER_STR)
+    private String id;
+    //用户Id
+    private String userId;
+    //用户名
     private String username;
-
-    /**
-     * 用户ip
-     */
+    //用户ip
     private String userIp;
-
-
-    /**
-     * 访问类型
-     */
-    private String title;
-
-    /**
-     * 主题内容
-     */
+    //访问类型
+    private String type;
+    //主题内容
     private String content;
-
-    /**
-     * 访问时间
-     */
+    //访问时间
     @DateTimeFormat(pattern = "yyyy-MM-dd HH:mm:ss")
     @JsonFormat(pattern = "yyyy-MM-dd HH:mm:ss", timezone = "GMT+8")
     private Date time;
-
-    /**
-     * 用户数据
-     */
+    //用户数据
     @TableField(exist = false)
     private User user;
 

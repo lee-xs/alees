@@ -5,6 +5,7 @@ import cn.aleestar.entity.Image;
 import cn.aleestar.intefaces.UpYunParam;
 import cn.aleestar.service.IUpYunService;
 import cn.aleestar.utils.CommonUtils;
+import cn.aleestar.utils.SnowFlakeUtils;
 import com.UpYun;
 import com.upyun.UpException;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -52,19 +53,18 @@ public class UpYunService implements IUpYunService {
 
             if(result){
                 //向数据库中添加图片路径
+                image.setId(String.valueOf(SnowFlakeUtils.nextId()));
                 image.setUrl(UpYunParam.upYunUrlPrefix + fileName);
                 image.setPath(fileName);
                 image.setSign(UploadConst.UPYUN);
                 image.setUploadTime(new Date());
                 imageService.save(image);
-                imageService.findImageByPath(fileName);
             }
         } catch (IOException e) {
             e.printStackTrace();
         } catch (UpException e) {
             e.printStackTrace();
         }
-
         return image;
     }
 

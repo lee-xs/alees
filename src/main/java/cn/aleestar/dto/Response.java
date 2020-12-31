@@ -68,6 +68,22 @@ public class Response {
         return new Response(code, data);
     }
 
+    public static Response ok(){
+        return new Response(ResponseEnum.OK);
+    }
+
+    public static Response ok(Object data){
+        return new Response(ResponseEnum.OK, data);
+    }
+
+    public static Response err(){
+        return new Response(ResponseEnum.ERR);
+    }
+
+    public static Response err(String message){
+        return new Response(ResponseStatus.ERR, message);
+    }
+
     /**==================== 返回异常信息 ====================*/
 
     public static Response info(HttpExceptionEnum httpExceptionEnum){

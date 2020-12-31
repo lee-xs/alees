@@ -10,25 +10,16 @@ import org.springframework.format.annotation.DateTimeFormat;
 import java.util.Date;
 
 @Data
-@TableName("x_notice")
+@TableName("aleestar_notice")
 public class Notice {
 
-    @TableId(type = IdType.AUTO)
-    private Integer id;
-
-    /**
-     * 通知内容
-     */
+    @TableId(type = IdType.ID_WORKER_STR)
+    private String id;
+    //通知内容
     private String content;
-
-    /**
-     * 状态
-     */
-    private Integer state;
-
-    /**
-     * 创建时间
-     */
+    //状态
+    private String status;
+    //创建时间
     @DateTimeFormat(pattern = "yyyy-MM-dd HH:mm:ss")
     @JsonFormat(pattern = "yyyy-MM-dd HH:mm:ss", timezone = "GMT+8")
     private Date created;

@@ -7,89 +7,52 @@ import cn.aleestar.entity.Slide;
 import cn.aleestar.enums.ResponseEnum;
 import cn.aleestar.mapper.SlideMapper;
 import cn.aleestar.service.ISlideService;
+import com.baomidou.mybatisplus.core.conditions.query.LambdaQueryWrapper;
+import com.baomidou.mybatisplus.core.conditions.query.QueryWrapper;
+import com.baomidou.mybatisplus.core.conditions.update.LambdaUpdateWrapper;
+import com.baomidou.mybatisplus.extension.service.impl.ServiceImpl;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.cache.annotation.CacheEvict;
 import org.springframework.cache.annotation.Cacheable;
 import org.springframework.stereotype.Service;
+import org.springframework.util.ObjectUtils;
 
 import java.util.List;
 
 @Service
-public class SlideService implements ISlideService {
+public class SlideService extends ServiceImpl<SlideMapper, Slide> implements ISlideService {
 
     @Autowired
     private SlideMapper slideMapper;
 
-    /**
-     * 添加幻灯片
-     * @param slide
-     * @return
-     */
     @Override
     @CacheEvict(value = CacheConst.SLIDE, allEntries = true, beforeInvocation = true)
-    public Response save(Slide slide) {
-        slide.setSort(slideMapper.findLastSort() + 1);
-        if(slideMapper.insert(slide) == 0){
-            return Response.info(ResponseEnum.ERR);
+    public Response updateSortUp(Slide slide) {
+        Slide slideTmp = slideMapper.getUp(slide.getSort());
+        if(ObjectUtils.isEmpty(slideTmp)){
+            return Response.err("已是最高排序");
         }
-        return Response.info(ResponseEnum.OK);
-    }
-
-    /**
-     * 查询全部幻灯片
-     * @return
-     */
-    @Override
-    @Cacheable(value = CacheConst.SLIDE)
-    public List<Slide> findSlideAll() {
-        return slideMapper.findSlideAll();
-    }
-
-    /**
-     * 删除幻灯片
-     * @param id
-     * @return
-     */
-    @Override
-    @CacheEvict(value = CacheConst.SLIDE, allEntries = true, beforeInvocation = true)
-    public Response delete(Integer id) {
-        return Response.info(ResponseEnum.OK, slideMapper.deleteById(id));
-    }
-
-    /**
-     * 更新幻灯片
-     * @param slide
-     * @return
-     */
-    @Override
-    @CacheEvict(value = CacheConst.SLIDE, allEntries = true, beforeInvocation = true)
-    public Response update(Slide slide) {
-        return Response.info(ResponseEnum.OK, slideMapper.updateById(slide));
-    }
-
-    @Override
-    @CacheEvict(value = CacheConst.SLIDE, allEntries = true, beforeInvocation = true)
-    public Response updateSortUp(Integer id, Integer sort) {
-        Slide slide = slideMapper.findUpSort(sort);
-        if(slide == null){
-            return Response.info(ResponseStatus.ERR, "已是最高排序");
-        }
-
-        slideMapper.updateSort(id, slide.getSort());
-        slideMapper.updateSort(slide.getId(), sort);
+        //排序反转
+        rollbackSort(slide, slideTmp);
         return Response.info(ResponseEnum.OK);
     }
 
     @Override
     @CacheEvict(value = CacheConst.SLIDE, allEntries = true, beforeInvocation = true)
-    public Response updateSortNext(Integer id, Integer sort) {
-        Slide slide = slideMapper.findNextSort(sort);
-        if(slide == null){
+    public Response updateSortNext(Slide slide) {
+        Slide slideTmp = slideMapper.getNext(slide.getSort());
+        if(ObjectUtils.isEmpty(slideTmp)){
             return Response.info(ResponseStatus.ERR, "已是最低排序");
         }
-
-        slideMapper.updateSort(id, slide.getSort());
-        slideMapper.updateSort(slide.getId(), sort);
+        //排序反转
+        rollbackSort(slide, slideTmp);
         return Response.info(ResponseEnum.OK);
     }
+
+    //排序反转
+    private void rollbackSort(Slide slide, Slide slideTmp){
+        slideMapper.updateSort(slide.getId(), slideTmp.getSort());
+        slideMapper.updateSort(slideTmp.getId(), slide.getSort());
+    }
+
 }

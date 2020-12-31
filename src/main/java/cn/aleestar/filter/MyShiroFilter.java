@@ -1,21 +1,6 @@
 package cn.aleestar.filter;
 
-import cn.aleestar.dto.ResponseStatus;
-import cn.aleestar.dto.SystemGlobalConst;
-import cn.aleestar.entity.Admin;
-import cn.aleestar.entity.User;
-import cn.hutool.crypto.digest.DigestUtil;
-import com.alibaba.fastjson.JSONObject;
-import com.baomidou.mybatisplus.core.toolkit.ObjectUtils;
-import org.apache.shiro.SecurityUtils;
-import org.apache.shiro.web.filter.authc.FormAuthenticationFilter;
 import org.apache.shiro.web.filter.authc.UserFilter;
-
-import javax.security.auth.Subject;
-import javax.servlet.ServletRequest;
-import javax.servlet.ServletResponse;
-import javax.servlet.http.HttpServletRequest;
-import java.io.IOException;
 
 public class MyShiroFilter extends UserFilter {
 

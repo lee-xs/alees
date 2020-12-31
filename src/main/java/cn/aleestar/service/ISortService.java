@@ -2,22 +2,12 @@ package cn.aleestar.service;
 
 import cn.aleestar.dto.Response;
 
-public interface ISortService {
+public interface ISortService<T> {
 
-    /**
-     * 排序上升
-     * @param id
-     * @param sort
-     * @return
-     */
-    Response updateSortUp(Integer id, Integer sort);
+    //排序上升
+    Response updateSortUp(T t);
 
-    /**
-     * 排序下降
-     * @param id
-     * @param sort
-     * @return
-     */
-    Response updateSortNext(Integer id, Integer sort);
+    //排序下降
+    Response updateSortNext(T t);
 
 }

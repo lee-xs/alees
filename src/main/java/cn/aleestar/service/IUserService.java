@@ -3,20 +3,14 @@ package cn.aleestar.service;
 import cn.aleestar.dto.Response;
 import cn.aleestar.entity.User;
 import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
+import com.baomidou.mybatisplus.extension.service.IService;
 
-public interface IUserService {
-
-    void save(User user);
-
-    void update(User user);
+public interface IUserService extends IService<User> {
 
     User findByIp(String ip);
 
-    Integer findCount();
-
-    Page<User> page(Integer pageCode, Integer pageSize);
-
-    User findById(Integer userId);
+    //根据用户名查询用户信息
+    User findByUsername(String username);
 
     /**
      * 查询所有订阅者的邮箱

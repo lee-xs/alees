@@ -35,7 +35,7 @@ public class JwtFilter extends BasicHttpAuthenticationFilter {
             try{
                 getSubject(request, response).login(jwtToken);
             }catch (Exception e){
-                sendResponse(res, ResponseStatus.LOGIN_DISABLED, "登录失效或未登录");
+                sendResponse(res, ResponseStatus.LOGIN_DISABLED, e.getMessage());
                 return false;
             }
             return true;

@@ -1,18 +1,8 @@
 package cn.aleestar.service;
 
-import cn.aleestar.dto.Response;
 import cn.aleestar.entity.Image;
-import com.qiniu.common.QiniuException;
+import com.baomidou.mybatisplus.extension.service.IService;
 
-public interface IImageService {
+public interface IImageService extends IService<Image> {
 
-    void save(Image image);
-
-    Response delete(Integer id) throws QiniuException;
-
-    Image findImageByPath(String path);
-
-    Response findAll();
-
-    Response findPage(Integer pageCode, Integer pageSize);
 }

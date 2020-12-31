@@ -10,18 +10,18 @@ import lombok.NoArgsConstructor;
 @Data
 @AllArgsConstructor
 @NoArgsConstructor
-@TableName(value = "x_record")
+@TableName(value = "aleestar_record")
 public class Record {
 
-    @TableId(type = IdType.AUTO)
-    private Integer id;
-
-    private Integer userId;
-
-    private Integer articleId;
-
+    @TableId(type = IdType.ID_WORKER_STR)
+    private String id;
+    //用户id
+    private String userId;
+    //文章id
+    private String postsId;
+    //点赞过
     private Integer praised;
-
+    //访问过
     private Integer seen;
 
 }

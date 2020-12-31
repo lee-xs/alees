@@ -2,22 +2,12 @@ package cn.aleestar.service;
 
 import cn.aleestar.entity.Log;
 import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
+import com.baomidou.mybatisplus.extension.service.IService;
 
 import java.util.List;
 
-public interface ILogService {
+public interface ILogService extends IService<Log> {
 
-    void save(String title, String content, String ipAddress);
+    void insert(String title, String content, String ip);
 
-    //List<Log> findByUserId();
-
-    //Log findByUserIdAndLike();
-
-    //Log findByUserIdAndView(String content);
-
-    //Integer findCount();
-
-    Page<Log> findPage(Integer pageCode, Integer pageSize);
-
-    Integer findCount();
 }

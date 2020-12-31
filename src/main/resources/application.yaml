@@ -7,7 +7,7 @@ spring:
     druid:
       driver-class-name: com.mysql.cj.jdbc.Driver
       #url: jdbc:mysql://sql.aleestar.cn:10168/aleestar?useUnicode=true&characterEncoding=UTF-8&useSSL=false&serverTimezone=Asia/Shanghai
-      url: jdbc:mysql://blog.aleestar.cn:3306/aleestar?useUnicode=true&characterEncoding=UTF-8&useSSL=false&serverTimezone=Asia/Shanghai
+      url: jdbc:mysql://blog.aleestar.cn:3306/aleestar_test?useUnicode=true&characterEncoding=UTF-8&useSSL=false&serverTimezone=Asia/Shanghai
       username: root
       password: aleestar123
   redis:
@@ -73,3 +73,9 @@ qiniu:
 snowFlake:
   datacenterId: 1 #数据中心
   machineId: 1  #机器标识
+
+baiduApiUrl: http://data.zz.baidu.com/urls?site=https://www.aleestar.cn&token=oT58KgQL6TlvmQC0
+
+site:
+  name: Aleestar博客
+  url: https://aleestar.cn

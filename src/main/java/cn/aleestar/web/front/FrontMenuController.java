@@ -1,13 +1,18 @@
 package cn.aleestar.web.front;
 
+import cn.aleestar.dto.CacheConst;
 import cn.aleestar.dto.Response;
-import cn.aleestar.enums.ResponseEnum;
+import cn.aleestar.entity.Menu;
 import cn.aleestar.service.impl.MenuService;
+import com.baomidou.mybatisplus.core.conditions.query.QueryWrapper;
+import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
+import io.swagger.annotations.ApiOperation;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
+import springfox.documentation.annotations.Cacheable;
 
 @RestController
 @RequestMapping("/menu")
@@ -16,16 +21,23 @@ public class FrontMenuController {
     @Autowired
     private MenuService menuService;
 
-    @GetMapping
-    public Response all(){
-        return Response.info(ResponseEnum.OK, menuService.findAll()) ;
+    @ApiOperation("菜单列表")
+    @Cacheable(value = CacheConst.MENU)
+    @GetMapping("/s/list")
+    public Response list(){
+        QueryWrapper<Menu> queryWrapper = new QueryWrapper<>();
+        queryWrapper.eq("status", "1");
+        queryWrapper.orderByAsc("sort");
+        return Response.ok(menuService.list(queryWrapper)) ;
     }
 
 
-    @GetMapping("/page")
+    @ApiOperation("菜单分页列表")
+    @GetMapping("/s/page")
     public Response page(@RequestParam(value = "pageCode", required = false, defaultValue = "1") Integer pageCode,
                          @RequestParam(value = "pageSize", required = true) Integer pageSize){
-        return Response.info(ResponseEnum.OK, menuService.findPage(pageCode, pageSize));
+        Page<Menu> page = new Page(pageCode, pageSize);
+        return Response.ok(menuService.page(page));
     }
 
 }

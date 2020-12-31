@@ -1,10 +1,6 @@
 package cn.aleestar;
 
-import cn.aleestar.entity.Article;
-import cn.aleestar.mapper.ArticleMapper;
-import cn.aleestar.utils.HtmlTagFiltrationUtils;
 import cn.aleestar.utils.SnowFlakeUtils;
-import com.baomidou.mybatisplus.core.conditions.query.QueryWrapper;
 import org.junit.Test;
 import org.junit.runner.RunWith;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -77,19 +73,19 @@ public class ApplicationTest {
             System.err.println(SnowFlakeUtils.nextId());
         }
     }
-
-    @Autowired
-    private ArticleMapper articleMapper;
-
-    @Test
-    public void setCharecter(){
-        List<Article> articleList = articleMapper.selectList(new QueryWrapper<Article>());
-        System.err.println(articleList.size());
-        articleList.forEach(article -> {
-            String html = HtmlTagFiltrationUtils.filterHtmlTag(article.getHtml());
-            article.setCharecter(html.length());
-            articleMapper.updateById(article);
-        });
-    }
+//
+//    @Autowired
+//    private ArticleMapper articleMapper;
+//
+//    @Test
+//    public void setCharecter(){
+//        List<Article> articleList = articleMapper.selectList(new QueryWrapper<Article>());
+//        System.err.println(articleList.size());
+//        articleList.forEach(article -> {
+//            String html = HtmlTagFiltrationUtils.filterHtmlTag(article.getHtml());
+//            article.setCharecter(html.length());
+//            articleMapper.updateById(article);
+//        });
+//    }
 
 }

@@ -1,20 +1,20 @@
 package cn.aleestar.config;
 
 import cn.aleestar.filter.JwtFilter;
-import cn.aleestar.filter.MyShiroFilter;
-import cn.aleestar.realm.AdminRealm;
 import cn.aleestar.realm.JwtRealm;
 import lombok.extern.slf4j.Slf4j;
-import org.apache.shiro.authc.credential.HashedCredentialsMatcher;
-import org.apache.shiro.codec.Base64;
 import org.apache.shiro.mgt.DefaultSessionStorageEvaluator;
 import org.apache.shiro.mgt.DefaultSubjectDAO;
 import org.apache.shiro.realm.Realm;
+import org.apache.shiro.spring.LifecycleBeanPostProcessor;
+import org.apache.shiro.spring.security.interceptor.AuthorizationAttributeSourceAdvisor;
 import org.apache.shiro.spring.web.ShiroFilterFactoryBean;
 import org.apache.shiro.web.mgt.DefaultWebSecurityManager;
+import org.springframework.aop.framework.autoproxy.DefaultAdvisorAutoProxyCreator;
 import org.springframework.beans.factory.annotation.Qualifier;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
+import org.springframework.context.annotation.DependsOn;
 
 import javax.servlet.Filter;
 import java.util.LinkedHashMap;
@@ -63,7 +63,6 @@ public class ShiroConfig {
         //filterChainDefinitionMap.put("/upload","anon");
 
         //直接访问
-        //filterChainDefinitionMap.put("/admin/login","anon");
         //filterChainDefinitionMap.put("/admin/image/**","anon");
         //认证访问
         filterChainDefinitionMap.put("/admin/**","jwt");
@@ -82,12 +81,11 @@ public class ShiroConfig {
         //关联Realm
         //securityManager.setRealm(adminRealm(hashedCredentialsMatcher()));
         securityManager.setRealm(jwtRealm());
-        //注入记住我管理器
-        //securityManager.setRememberMeManager(rememberMeManager());
 
-
-        /**
-         * 关闭shiro自带的session
+        /*
+         * 关闭shiro自带的session，详情见文档
+         * http://shiro.apache.org/session-management.html#SessionManagement-
+         * StatelessApplications%28Sessionless%29
          */
         DefaultSubjectDAO subjectDAO = new DefaultSubjectDAO();
         DefaultSessionStorageEvaluator defaultSessionStorageEvaluator = new DefaultSessionStorageEvaluator();
@@ -100,8 +98,34 @@ public class ShiroConfig {
 
     @Bean
     public Realm jwtRealm(){
-        JwtRealm jwtRealm = new JwtRealm();
-        return jwtRealm;
+        return new JwtRealm();
+    }
+
+    @Bean(name = "lifecycleBeanPostProcessor")
+    public static LifecycleBeanPostProcessor lifecycleBeanPostProcessor(){
+        return new LifecycleBeanPostProcessor();
+    }
+
+    /**
+     * 开启Shiro的注解(如@RequiresRoles,@RequiresPermissions),需借助SpringAOP扫描使用Shiro注解的类,并在必要时进行安全逻辑验证
+     *
+     * 配置以下两个bean(DefaultAdvisorAutoProxyCreator(可选)和AuthorizationAttributeSourceAdvisor)即可实现此功能
+     *
+     * @return
+     */
+    @Bean
+    @DependsOn({"lifecycleBeanPostProcessor"})
+    public DefaultAdvisorAutoProxyCreator advisorAutoProxyCreator(){
+        DefaultAdvisorAutoProxyCreator advisorAutoProxyCreator = new DefaultAdvisorAutoProxyCreator();
+        advisorAutoProxyCreator.setProxyTargetClass(true);
+        return advisorAutoProxyCreator;
+    }
+
+    @Bean
+    public AuthorizationAttributeSourceAdvisor authorizationAttributeSourceAdvisor(){
+        AuthorizationAttributeSourceAdvisor advisor = new AuthorizationAttributeSourceAdvisor();
+        advisor.setSecurityManager(securityManager());
+        return advisor;
     }
     
 }

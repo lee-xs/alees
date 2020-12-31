@@ -5,6 +5,7 @@ import cn.aleestar.dto.UploadConst;
 import cn.aleestar.entity.Image;
 import cn.aleestar.service.IQiniuService;
 import cn.aleestar.utils.CommonUtils;
+import cn.aleestar.utils.SnowFlakeUtils;
 import com.alibaba.fastjson.JSON;
 import com.qiniu.common.QiniuException;
 import com.qiniu.http.Response;
@@ -63,12 +64,12 @@ public class QiniuService implements IQiniuService {
 
         //向数据库中添加图片路径
         Image image = new Image();
+        image.setId(String.valueOf(SnowFlakeUtils.nextId()));
         image.setUrl(url);
         image.setPath(path);
         image.setSign(UploadConst.QINIU);
         image.setUploadTime(new Date());
         imageService.save(image);
-        imageService.findImageByPath(path);
         return image;
     }
 

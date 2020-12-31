@@ -1,13 +1,8 @@
 package cn.aleestar.service;
 
-import cn.aleestar.dto.Response;
 import cn.aleestar.entity.Site;
-import com.alibaba.fastjson.JSONObject;
+import com.baomidou.mybatisplus.extension.service.IService;
 
-public interface ISiteService {
-
-    JSONObject siteInfo();
-
-    Response updateInfo(Site site);
+public interface ISiteService extends IService<Site> {
 
 }

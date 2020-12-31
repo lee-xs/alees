@@ -9,7 +9,7 @@ public enum ResponseEnum {
     LOGIN(ResponseStatus.OK, "登录成功！"),
     ERR(ResponseStatus.ERR,"操作失败！"),
     INPUT_ERROR(ResponseStatus.ERR,"输入信息有误"),
-    USER_NOT_EXIST(ResponseStatus.ERR,"用户名不存在"),
+    USER_NOT_EXIST(ResponseStatus.ERR,"用户不存在"),
     PASSWORD_ERROR(ResponseStatus.ERR,"密码错误"),
     SYSTEM_UNKNOWN_ERROR(ResponseStatus.ERR,"系统未知错误"),
     PARAMETER_ERROR(ResponseStatus.ERR,"入参错误"),

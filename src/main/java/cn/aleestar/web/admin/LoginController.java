@@ -2,14 +2,13 @@ package cn.aleestar.web.admin;
 
 import cn.aleestar.dto.Response;
 import cn.aleestar.dto.SystemGlobalConst;
-import cn.aleestar.entity.Admin;
+import cn.aleestar.entity.User;
 import cn.aleestar.enums.ResponseEnum;
-import cn.aleestar.service.impl.AdminService;
+import cn.aleestar.service.impl.UserService;
 import cn.aleestar.utils.CheckUtils;
 import cn.aleestar.utils.JwtUtils;
 import cn.aleestar.utils.PasswordUtils;
 import cn.hutool.crypto.digest.DigestUtil;
-import com.alibaba.fastjson.JSONObject;
 import lombok.extern.slf4j.Slf4j;
 import org.apache.shiro.SecurityUtils;
 import org.apache.shiro.authc.IncorrectCredentialsException;
@@ -17,11 +16,11 @@ import org.apache.shiro.authc.UnknownAccountException;
 import org.apache.shiro.authc.UsernamePasswordToken;
 import org.apache.shiro.subject.Subject;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.util.ObjectUtils;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 
-import javax.servlet.http.Cookie;
 import javax.servlet.http.HttpServletResponse;
 import java.util.HashMap;
 import java.util.Map;
@@ -29,9 +28,8 @@ import java.util.Map;
 @Slf4j
 @RestController
 public class LoginController {
-
     @Autowired
-    private AdminService adminService;
+    private UserService userService;
 
     /**
      * 该系统过时的登录接口
@@ -81,15 +79,16 @@ public class LoginController {
             return Response.info(ResponseEnum.PARAMETER_IS_NULL);
         }
 
-        Admin admin = adminService.findAdminByUsername(username);
-        if(admin == null){
+        User user = userService.findByUsername(username);
+        if(ObjectUtils.isEmpty(user)){
             return Response.info(ResponseEnum.USER_NOT_EXIST);
         }
-        if(!admin.getPassword().equals(PasswordUtils.encryption(admin.getSalt(), password))){
+        if(!user.getPassword().equals(PasswordUtils.encryption(user.getSalt(), password))){
             return Response.info(ResponseEnum.PASSWORD_ERROR);
         }
         Map map = new HashMap();
         map.put("token", JwtUtils.sign(username));
         return Response.info(ResponseEnum.LOGIN, map);
     }
+
 }

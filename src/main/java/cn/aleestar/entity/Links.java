@@ -12,52 +12,28 @@ import java.io.Serializable;
 import java.util.Date;
 
 @Data
-@TableName(value = "x_links")
+@TableName(value = "aleestar_links")
 public class Links implements Serializable {
 
     private static final long serialVersionUID = -7139829050574159796L;
 
-    @TableId(type = IdType.AUTO)
-    private Integer id;
-
-    /**
-     * 网站名称
-     */
+    @TableId(type = IdType.ID_WORKER_STR)
+    private String id;
+    //网站名称
     private String name;
-
-    /**
-     * 网站地址
-     */
+    //网站地址
     private String url;
-
-    /**
-     * 网站logo
-     */
+    //网站logo
     private String logo;
-
-    /**
-     * 网站联系邮箱
-     */
+    //网站联系邮箱
     private String email;
-
-    /**
-     * 排序
-     */
+    //排序
     private Integer sort;
-
-    /**
-     * 加入时间
-     */
+    //加入时间
     @DateTimeFormat(pattern = "yyyy-MM-dd HH:mm:ss")
     @JsonFormat(pattern = "yyyy-MM-dd HH:mm:ss", timezone = "GMT+8")
     private Date created;
-
-    /**
-     * 状态
-     * 0 待审核
-     * 1 正常显示
-     * 2 取消 删除
-     */
-    private Integer state;
+    //状态 (0待审核  1正常显示 2 取消 删除)
+    private String status;
 
 }

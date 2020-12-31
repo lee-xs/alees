@@ -13,32 +13,20 @@ import java.util.Date;
 
 @Data
 @Accessors(chain = true)
-@TableName(value = "x_image")
+@TableName(value = "aleestar_image")
 public class Image implements Serializable {
 
     private static final long serialVersionUID = -5072569616992634593L;
 
-    @TableId(type = IdType.AUTO)
-    private Integer id;
-
-    /**
-     * 图片key
-     */
+    @TableId(type = IdType.ID_WORKER_STR)
+    private String id;
+    //图片key
     private String path;
-
-    /**
-     * 图片url
-     */
+    //图片url
     private String url;
-
-    /**
-     * 存储方式标识
-     */
+    //存储方式标识
     private String sign;
-
-    /**
-     * 上传日期
-     */
+    //上传日期
     @DateTimeFormat(pattern = "yyyy-MM-dd HH:mm:ss")
     @JsonFormat(pattern = "yyyy-MM-dd HH:mm:ss", timezone = "GMT+8")
     private Date uploadTime;

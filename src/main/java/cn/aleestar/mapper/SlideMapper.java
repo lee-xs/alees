@@ -12,19 +12,13 @@ import java.util.List;
 @Mapper
 public interface SlideMapper extends BaseMapper<Slide> {
 
-    @Select("SELECT * FROM x_slide ORDER BY sort")
-    List<Slide> findSlideAll();
+    @Select("SELECT id, sort FROM aleestar_slide WHERE sort < #{sort} ORDER BY sort DESC limit 1")
+    Slide getUp(Integer sort);
 
-    @Select("SELECT MAX(sort) FROM x_slide")
-    Integer findLastSort();
+    @Select("SELECT id, sort FROM aleestar_slide WHERE sort > #{sort} ORDER BY sort limit 1")
+    Slide getNext(Integer sort);
 
-    @Select("SELECT id, sort FROM x_slide WHERE sort < #{sort} ORDER BY sort DESC limit 1")
-    Slide findUpSort(Integer sort);
-
-    @Select("SELECT id, sort FROM x_slide WHERE sort > #{sort} ORDER BY sort limit 1")
-    Slide findNextSort(Integer sort);
-
-    @Update("UPDATE x_slide SET sort = #{sort} WHERE id = #{id}")
-    void updateSort(@Param("id") Integer id, @Param("sort") Integer sort);
+    @Update("UPDATE aleestar_slide SET sort = #{sort} WHERE id = #{id}")
+    void updateSort(@Param("id") String id, @Param("sort") Integer sort);
 
 }
