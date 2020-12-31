@@ -37,7 +37,9 @@ public class FrontMenuController {
     public Response page(@RequestParam(value = "pageCode", required = false, defaultValue = "1") Integer pageCode,
                          @RequestParam(value = "pageSize", required = true) Integer pageSize){
         Page<Menu> page = new Page(pageCode, pageSize);
-        return Response.ok(menuService.page(page));
+        QueryWrapper<Menu> queryWrapper = new QueryWrapper<>();
+        queryWrapper.orderByAsc("sort");
+        return Response.ok(menuService.page(page, queryWrapper));
     }
 
 }

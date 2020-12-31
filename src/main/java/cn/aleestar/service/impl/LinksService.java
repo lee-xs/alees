@@ -29,7 +29,6 @@ public class LinksService extends ServiceImpl<LinksMapper, Links> implements ILi
     private LinksMapper linksMapper;
 
     @Override
-    @CacheEvict(value = CacheConst.LINKS, allEntries = true, beforeInvocation = true)
     public Response updateSortUp(Links links) {
         Links linksTmp = linksMapper.getUp(links.getSort());
         if(ObjectUtils.isEmpty(linksTmp)){
@@ -41,11 +40,10 @@ public class LinksService extends ServiceImpl<LinksMapper, Links> implements ILi
     }
 
     @Override
-    @CacheEvict(value = CacheConst.LINKS, allEntries = true, beforeInvocation = true)
     public Response updateSortNext(Links links) {
         Links linksTmp = linksMapper.getNext(links.getSort());
         if(ObjectUtils.isEmpty(linksTmp)){
-            return Response.info(ResponseStatus.ERR, "已是最低排序");
+            return Response.err("已是最低排序");
         }
         //排序反转
         rollbackSort(links, linksTmp);

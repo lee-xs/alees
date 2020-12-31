@@ -55,7 +55,6 @@ public class MenuController extends BaseController {
     }
 
     @ApiOperation("菜单排序上升")
-    @CacheEvict(value = CacheConst.MENU, allEntries = true, beforeInvocation = true)
     @RequiresPermissions("menu:update")
     @PutMapping("/u/sort/up")
     public Response updateSortUp(@RequestBody Menu menu){
@@ -63,7 +62,6 @@ public class MenuController extends BaseController {
     }
 
     @ApiOperation("菜单排序下降")
-    @CacheEvict(value = CacheConst.MENU, allEntries = true, beforeInvocation = true)
     @RequiresPermissions("menu:update")
     @PutMapping("/u/sort/next")
     public Response updateSortNext(@RequestBody Menu menu){
