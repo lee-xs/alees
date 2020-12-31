@@ -11,7 +11,7 @@ public class BaseController {
 
     @ExceptionHandler({UnauthorizedException.class})
     public Response authorizationException(){
-        return Response.info(ResponseEnum.ERR, "无操作权限！");
+        return Response.err("无操作权限！");
     }
 
 }
