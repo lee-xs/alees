@@ -54,14 +54,5 @@ public class Site implements Serializable {
     @DateTimeFormat(pattern = "yyyy-MM-dd hh:mm:ss")
     @JsonFormat(pattern = "yyyy-MM-dd hh:mm:ss", timezone = "GMT+8")
     private Date run;
-    //文章数量
-    @TableField(exist = false)
-    private Integer postsNum;
-    //留言数量
-    @TableField(exist = false)
-    private Integer leaveWords;
-    //管理员信息
-    @TableField(exist = false)
-    private User user;
 
 }
