@@ -25,7 +25,6 @@ public class MenuService extends ServiceImpl<MenuMapper, Menu> implements IMenuS
     private MenuMapper menuMapper;
 
     @Override
-    @CacheEvict(value = CacheConst.MENU, allEntries = true, beforeInvocation = true)
     public Response updateSortUp(Menu menu) {
         Menu menuTmp = menuMapper.getUp(menu.getSort());
         if(ObjectUtils.isEmpty(menuTmp)){
@@ -37,11 +36,10 @@ public class MenuService extends ServiceImpl<MenuMapper, Menu> implements IMenuS
     }
 
     @Override
-    @CacheEvict(value = CacheConst.MENU, allEntries = true, beforeInvocation = true)
     public Response updateSortNext(Menu menu) {
         Menu menuTmp = menuMapper.getNext(menu.getSort());
         if(ObjectUtils.isEmpty(menuTmp)){
-            return Response.info(ResponseStatus.ERR, "已是最低排序");
+            return Response.err("已是最低排序");
         }
         //排序反转
         rollbackSort(menu, menuTmp);

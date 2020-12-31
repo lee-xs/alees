@@ -42,7 +42,7 @@ public class SlideService extends ServiceImpl<SlideMapper, Slide> implements ISl
     public Response updateSortNext(Slide slide) {
         Slide slideTmp = slideMapper.getNext(slide.getSort());
         if(ObjectUtils.isEmpty(slideTmp)){
-            return Response.info(ResponseStatus.ERR, "已是最低排序");
+            return Response.err("已是最低排序");
         }
         //排序反转
         rollbackSort(slide, slideTmp);
