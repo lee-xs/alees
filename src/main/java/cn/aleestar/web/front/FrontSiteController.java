@@ -41,8 +41,8 @@ public class FrontSiteController {
     @GetMapping("/s/siteInfo")
     public Response siteInfo(){
         User user = userService.getById("540972728883085321");
-        user.setSalt("");
-        user.setPassword("");
+        user.setSalt(null);
+        user.setPassword(null);
 
         Map<String, Object> result = new HashMap<>();
         result.put("linksCount", linksService.count());//友链总量
@@ -58,8 +58,8 @@ public class FrontSiteController {
         String token = request.getHeader("token");
         String username = JwtUtils.getUsername(token);
         User user = userService.findByUsername(username);
-        user.setSalt("");
-        user.setPassword("");
+        user.setSalt(null);
+        user.setPassword(null);
 
         Map<String, Object> result = new HashMap<>();
         setInfo(user, result);

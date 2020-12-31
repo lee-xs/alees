@@ -47,7 +47,6 @@ public class JwtRealm extends AuthorizingRealm {
 
     @Override
     protected AuthorizationInfo doGetAuthorizationInfo(PrincipalCollection principalCollection) {
-        log.warn("====================Shiro权限认证开始====================");
         String username = JwtUtils.getUsername(principalCollection.toString());
         User user = (User) principalCollection.getPrimaryPrincipal();
         SimpleAuthorizationInfo authorizationInfo = new SimpleAuthorizationInfo();
@@ -67,7 +66,6 @@ public class JwtRealm extends AuthorizingRealm {
 
     @Override
     protected AuthenticationInfo doGetAuthenticationInfo(AuthenticationToken authenticationToken) throws AuthenticationException {
-        log.warn("====================Shiro身份认证开始====================");
         String token = (String) authenticationToken.getPrincipal();
         // 解密获得username，用于和数据库进行对比
         String username = JwtUtils.getUsername(token);
