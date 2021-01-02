@@ -122,15 +122,19 @@ public class FrontPostsController {
         LambdaQueryWrapper<Record> lambdaQueryWrapper = new LambdaQueryWrapper<>();
         lambdaQueryWrapper.eq(Record::getPostsId, id);
         lambdaQueryWrapper.eq(Record::getUserId, user.getId());
-        lambdaQueryWrapper.eq(Record::getPraised, 1);
         Record record = recordService.getOne(lambdaQueryWrapper);
-        if(ObjectUtils.isNotEmpty(record)){
+        if(ObjectUtils.isNotEmpty(record) && record.getPraised() == 1){
             return Response.info(ResponseEnum.LIKE_ERR);
         }
 
         record.setPraised(1);
         recordService.updateById(record);
 
+        //文章点赞冗余字段更新
+        LambdaUpdateWrapper<Posts> lambdaUpdateWrapper = new LambdaUpdateWrapper<>();
+        lambdaUpdateWrapper.setSql("likes = (likes + 1)");
+        lambdaUpdateWrapper.eq(Posts::getId, id);
+        postsService.update(lambdaUpdateWrapper);
         //清除文章缓存 文章列表缓存
         redisUtils.delete("article*");
 
