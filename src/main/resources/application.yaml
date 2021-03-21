@@ -7,14 +7,15 @@ spring:
     druid:
       driver-class-name: com.mysql.cj.jdbc.Driver
       #url: jdbc:mysql://sql.aleestar.cn:10168/aleestar?useUnicode=true&characterEncoding=UTF-8&useSSL=false&serverTimezone=Asia/Shanghai
-      url: jdbc:mysql://blog.aleestar.cn:3306/aleestar?useUnicode=true&characterEncoding=UTF-8&useSSL=false&serverTimezone=Asia/Shanghai
+      #url: jdbc:mysql://blog.aleestar.cn:3306/aleestar?useUnicode=true&characterEncoding=UTF-8&useSSL=false&serverTimezone=Asia/Shanghai
+      url: jdbc:mysql://alees.cn:3306/alees?useUnicode=true&characterEncoding=UTF-8&useSSL=false&serverTimezone=Asia/Shanghai
       username: root
       password: aleestar123
   redis:
     # Redis数据库索引（默认为0）
     database: 0
     # Redis服务器地址
-    host: blog.aleestar.cn
+    host: alees.cn
     # Redis服务器连接端口
     port: 2930
     # Redis服务器连接密码（默认为空）
@@ -38,7 +39,7 @@ spring:
   mail:
     host: smtp.exmail.qq.com
     port: 465
-    username: service@mail.aleestar.cn
+    username: service@leex.cc
     password: NIO009008bio
     test-connection: true
     properties.mail.smtp.ssl.enable: true
@@ -54,7 +55,7 @@ spring:
 mybatis-plus:
   mapper-locations: classpath:/mapper/*.xml
   #实体扫描，多个package用逗号或者分号分隔
-  type-aliases-package: cn.aleestar.entity
+  type-aliases-package: cn.alees.entity
   configuration:
     map-underscore-to-camel-case: true
     # mybatis plus SQL打印
@@ -65,8 +66,8 @@ mybatis-plus:
 qiniu:
   accessKey: 0qh-mgLFKmIl_fxb05bvDpMvgBNAGAocJ76hYKH5
   secretKey: TEqAXQagJYqS_S9xXKj9KpLQjFXshIlha86kWluS
-  bucket: aleestar
-  path: http://qiniu.aleestar.cn
+  bucket: alees
+  path: http://qiniu.alees.cn
 
 
 #雪花算法配置
@@ -77,5 +78,5 @@ snowFlake:
 baiduApiUrl: http://data.zz.baidu.com/urls?site=https://www.aleestar.cn&token=oT58KgQL6TlvmQC0
 
 site:
-  name: Aleestar博客
-  url: https://aleestar.cn
+  name: Alees'Blogs
+  url: https://alees.cn

@@ -1,8 +1,8 @@
 <?xml version="1.0" encoding="UTF-8" ?>
 <!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd" >
-<mapper namespace="cn.aleestar.mapper.PostsMapper" >
+<mapper namespace="cn.alees.mapper.PostsMapper" >
 
-    <resultMap id="baseResultMap" type="cn.aleestar.entity.Posts">
+    <resultMap id="baseResultMap" type="cn.alees.entity.Posts">
         <id column="id" property="id" jdbcType="INTEGER"/>
         <result column="title" property="title" jdbcType="VARCHAR"/>
         <result column="author" property="author" jdbcType="VARCHAR"/>
