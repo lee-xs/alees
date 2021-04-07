@@ -27,7 +27,7 @@ public class swagger2 {
                 //控制暴露出去的路径下的实例
                 //如果某个接口不想暴露,可以使用以下注解
                 //@ApiIgnore 这样,该接口就不会暴露在 swagger2 的页面下
-                .apis(RequestHandlerSelectors.basePackage("cn.aleestar.web"))
+                .apis(RequestHandlerSelectors.basePackage("cn.alees.web"))
                 .paths(PathSelectors.any())
                 .build();
     }
@@ -36,11 +36,11 @@ public class swagger2 {
     private ApiInfo apiInfo() {
         return new ApiInfoBuilder()
                 //页面标题
-                .title("XIN-BLOG API")
+                .title("Alees'Blogs API")
                 //条款地址
-                .termsOfServiceUrl("http://aleestar.cn")
-                .contact("XIN")
-                .version("1.0")
+                .termsOfServiceUrl("https://alees.cn")
+                .contact("ALEES")
+                .version("2.0")
                 //描述
                 .description("API 描述")
                 .build();

@@ -8,14 +8,15 @@ spring:
       driver-class-name: com.mysql.cj.jdbc.Driver
       #url: jdbc:mysql://sql.aleestar.cn:10168/aleestar?useUnicode=true&characterEncoding=UTF-8&useSSL=false&serverTimezone=Asia/Shanghai
       #url: jdbc:mysql://blog.aleestar.cn:3306/aleestar_test?useUnicode=true&characterEncoding=UTF-8&useSSL=false&serverTimezone=Asia/Shanghai
-      url: jdbc:mysql://49.232.156.194:3306/alees_test?useUnicode=true&characterEncoding=UTF-8&useSSL=false&serverTimezone=Asia/Shanghai
+      #url: jdbc:mysql://49.232.156.194:3306/alees_test?useUnicode=true&characterEncoding=UTF-8&useSSL=false&serverTimezone=Asia/Shanghai
+      url: jdbc:mysql://alees.cn:3306/alees_test?useUnicode=true&characterEncoding=UTF-8&useSSL=false&serverTimezone=Asia/Shanghai
       username: root
       password: aleestar123
   redis:
     # Redis数据库索引（默认为0）
     database: 1
     # Redis服务器地址
-    host: 49.232.156.194
+    host: alees.cn
     # Redis服务器连接端口
     port: 2930
     # Redis服务器连接密码（默认为空）
