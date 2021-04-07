@@ -23,17 +23,17 @@
     </resultMap>
 
     <select id="findPageByClassify" parameterType="java.lang.String" resultMap="baseResultMap">
-        SELECT p.* FROM aleestar_posts p
-        LEFT JOIN aleestar_posts_classify pc ON p.id = pc.posts_id
-        LEFT JOIN aleestar_classify c ON pc.classify_id = c.id
+        SELECT p.* FROM alees_posts p
+        LEFT JOIN alees_posts_classify pc ON p.id = pc.posts_id
+        LEFT JOIN alees_classify c ON pc.classify_id = c.id
         WHERE c.name = #{name} AND p.status = 1
         ORDER BY p.publish_time DESC
     </select>
 
     <select id="findPageByTag" parameterType="java.lang.String" resultMap="baseResultMap">
-        SELECT p.* FROM aleestar_posts p
-        LEFT JOIN aleestar_posts_tag pt ON p.id = pt.posts_id
-        LEFT JOIN aleestar_tag t ON pt.tag_id = t.id
+        SELECT p.* FROM alees_posts p
+        LEFT JOIN alees_posts_tag pt ON p.id = pt.posts_id
+        LEFT JOIN alees_tag t ON pt.tag_id = t.id
         WHERE t.name = #{name} AND p.status = 1
         ORDER BY p.publish_time DESC
     </select>
