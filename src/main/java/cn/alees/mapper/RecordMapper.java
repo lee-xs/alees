@@ -10,18 +10,4 @@ import org.apache.ibatis.annotations.Update;
 @Mapper
 public interface RecordMapper extends BaseMapper<Record> {
 
-    @Select("SELECT COUNT(id) FROM x_record WHERE posts_id = #{postsId} AND user_id = #{userId}")
-    Integer exist(@Param("postsId") String postsId, @Param("userId") String userId);
-
-    @Select("SELECT praised FROM x_record WHERE article_id = #{articleId} AND user_id = #{userId}")
-    Integer findPraised(Integer userId, String articleId);
-
-    @Update("UPDATE x_record SET praised = 1 WHERE article_id = #{articleId} AND user_id = #{userId}")
-    void updatePraised(@Param("articleId") Integer articleId, @Param("userId") String userId);
-
-    @Select("SELECT COUNT(id) FROM x_record WHERE praised = 1 AND article_id = #{articleId}")
-    Integer findPraisedCount(Integer articleId);
-
-    @Select("SELECT COUNT(id) FROM x_record")
-    Integer findCount();
 }

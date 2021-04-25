@@ -11,10 +11,10 @@ import org.apache.ibatis.annotations.Update;
 @Mapper
 public interface MenuMapper extends BaseMapper<Menu>{
 
-    @Select("SELECT id, sort FROM aleestar_menu WHERE sort < #{sort} ORDER BY sort DESC limit 1")
+    @Select("SELECT id, sort FROM alees_menu WHERE sort < #{sort} ORDER BY sort DESC limit 1")
     Menu getUp(Integer sort);
 
-    @Select("SELECT id, sort FROM aleestar_menu WHERE sort > #{sort} ORDER BY sort limit 1")
+    @Select("SELECT id, sort FROM alees_menu WHERE sort > #{sort} ORDER BY sort limit 1")
     Menu getNext(Integer sort);
 
     @Update("UPDATE aleestar_menu SET sort = #{sort} WHERE id = #{id}")
