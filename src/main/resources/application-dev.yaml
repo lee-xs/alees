@@ -40,7 +40,7 @@ spring:
   mail:
     host: smtp.exmail.qq.com
     port: 465
-    username: service@leex.cc
+    username: service@mail.alees.cn
     password: NIO009008bio
     test-connection: true
     properties.mail.smtp.ssl.enable: true

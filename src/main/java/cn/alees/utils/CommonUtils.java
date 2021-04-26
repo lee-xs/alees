@@ -16,4 +16,28 @@ public class CommonUtils {
         return sb.replace(sb.indexOf("."), sb.indexOf(".") + 1, sdf.format(new Date()) + ".").toString();
     }
 
+    public static String getString(String s){
+        return getString(s, "");
+    }
+
+    public static String getString(String s, String defval) {
+        if (isEmpty(s)) {
+            return (defval);
+        }
+        return (s.trim());
+    }
+
+    public static boolean isEmpty(Object object) {
+        if (object == null) {
+            return (true);
+        }
+        if ("".equals(object)) {
+            return (true);
+        }
+        if ("null".equals(object)) {
+            return (true);
+        }
+        return (false);
+    }
+
 }

@@ -40,7 +40,7 @@ public class swagger2 {
                 //条款地址
                 .termsOfServiceUrl("https://alees.cn")
                 .contact("ALEES")
-                .version("2.0")
+                .version("1.2.0")
                 //描述
                 .description("API 描述")
                 .build();
