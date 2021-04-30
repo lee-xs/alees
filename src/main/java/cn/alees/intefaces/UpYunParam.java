@@ -20,6 +20,6 @@ public interface UpYunParam {
     /**
      * 访问链接前缀
      */
-    String upYunUrlPrefix = "https://upyun.aleestar.cn/";
+    String upYunUrlPrefix = "https://up.alees.cn/";
 
 }
