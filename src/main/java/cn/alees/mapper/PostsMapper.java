@@ -24,7 +24,7 @@ public interface PostsMapper extends BaseMapper<Posts> {
     List<Posts> findPageByTag(String name, Page<Posts> page);
 
     //按年月查询所有日期
-    @Select("SELECT DISTINCT DATE_FORMAT(publish_time,'%Y-%m') FROM alees_posts ORDER BY DATE_FORMAT(publish_time,'%Y-%m') DESC")
+    @Select("SELECT DISTINCT DATE_FORMAT(publish_time,'%Y-%m') FROM alees_posts WHERE status = 1 ORDER BY DATE_FORMAT(publish_time,'%Y-%m') DESC")
     List<String> dateList();
 
     //按年月查询文章列表

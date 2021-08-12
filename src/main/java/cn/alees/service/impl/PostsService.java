@@ -113,7 +113,7 @@ public class PostsService extends ServiceImpl<PostsMapper, Posts> implements IPo
         posts.setSummary(sb.substring(0, sb.length() > 100? 100 : sb.length()));
         posts.setEditTime(now);
 
-        if(PostsStatus.PUBLISHED.status.equals(posts.getStatus())){
+        if(PostsStatus.PUBLISHED.status.equals(posts.getStatus()) && ObjectUtils.isEmpty(posts.setPublishTime(now))){
             posts.setPublishTime(now);
         }
 
